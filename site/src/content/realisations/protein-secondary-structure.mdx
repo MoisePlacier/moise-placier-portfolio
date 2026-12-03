@@ -89,7 +89,7 @@ Ces caractéristiques des jeux de données créent plusieurs écueils qui doiven
 
 **Risque sévère de surapprentissage**
 
-Si les ensembles d’entraînement, de validation et de test partagent des protéines ayant plus de 30–40 % d’identité de séquence, un modèle peut atteindre une forte exactitude simplement en mémorisant des homologues proches. Cela conduit à des performances trompeusement élevées, en particulier sur la structure à courte portée, sans compréhension réelle des contraintes de repliement. Lorsqu’une fuite d’homologues survient, un modèle ne généralise pas le processus de repliement et échouera à prédire les structures de protéines réellement nouvelles, telles que des protéines d’espèces sous-échantillonnées ou de jeux de données métagénomiques nouvellement séquencés. Cela compromet l’utilité biologique du prédicteur.
+Si les ensembles d’entraînement, de validation et de test partagent des protéines ayant plus de 30–40 % d’identité de séquence, un modèle peut atteindre une Accuracy élevée simplement en mémorisant des homologues proches. Cela conduit à des performances trompeusement élevées, en particulier sur la structure à courte portée, sans compréhension réelle des contraintes de repliement. Lorsqu’une fuite d’homologues survient, un modèle ne généralise pas le processus de repliement et échouera à prédire les structures de protéines réellement nouvelles, telles que des protéines d’espèces sous-échantillonnées ou de jeux de données métagénomiques nouvellement séquencés. Cela compromet l’utilité biologique du prédicteur.
 
 ### Solutions mises en œuvre
 
@@ -160,7 +160,7 @@ Après ce pipeline de prétraitement, nous obtenons un jeu de données tabulaire
 
 #### Entraînement du modèle
 
-Pour entraîner efficacement notre classifieur Random Forest, nous avons d’abord extrait un sous-ensemble représentatif de **200 000 fenêtres** de l’ensemble d’entraînement, stratifié selon les labels de structure secondaire afin de préserver les distributions de classes (C : 1 011 153 ; E : 472 863 ; H : 786 565). Ce sous-ensemble a été utilisé pour un **réglage rapide des hyperparamètres**, permettant une exploration systématique du nombre d’estimateurs, de la profondeur des arbres, du nombre minimal d’échantillons par feuille et du nombre de caractéristiques considérées à chaque séparation. Chaque combinaison d’hyperparamètres a été évaluée sur un ensemble de validation retenu à l’aide de plusieurs métriques, dont l’exactitude Q3 (la fraction des résidus correctement classés dans les trois classes de structure secondaire H, E et C), l’exactitude Q3 équilibrée et le score macro F1.
+Pour entraîner efficacement notre classifieur Random Forest, nous avons d’abord extrait un sous-ensemble représentatif de **200 000 fenêtres** de l’ensemble d’entraînement, stratifié selon les labels de structure secondaire afin de préserver les distributions de classes (C : 1 011 153 ; E : 472 863 ; H : 786 565). Ce sous-ensemble a été utilisé pour un **réglage rapide des hyperparamètres**, permettant une exploration systématique du nombre d’estimateurs, de la profondeur des arbres, du nombre minimal d’échantillons par feuille et du nombre de caractéristiques considérées à chaque séparation. Chaque combinaison d’hyperparamètres a été évaluée sur un ensemble de validation retenu à l’aide de plusieurs métriques, dont la Q3 Accuracy (la fraction des résidus correctement classés dans les trois classes de structure secondaire H, E et C), la Balanced Accuracy et le Macro F1-score.
 
 Après une recherche exhaustive sur grille, les paramètres optimaux ont été identifiés comme **200 arbres**, une **profondeur maximale de 20**, un **minimum de 1 échantillon par feuille** et la racine carrée du nombre de caractéristiques considérées à chaque séparation. Une fois ces hyperparamètres déterminés, le Random Forest final a été entraîné sur l’ensemble complet des données d’entraînement et persisté sur disque.
 
@@ -170,13 +170,13 @@ Après une recherche exhaustive sur grille, les paramètres optimaux ont été i
 
 | Métrique | Valeur |
 |-------------------|--------|
-| Exactitude Q3 | 0.665 |
-| Exactitude équilibrée | 0.626 |
-| Macro F1 | 0.633 |
+| Q3 Accuracy | 0.665 |
+| Balanced Accuracy | 0.626 |
+| Macro F1-score | 0.633 |
 
 **Performances par classe**
 
-| Classe | Précision | Rappel | Score F1 | Effectif |
+| Classe | Précision | Recall | F1-score | Effectif |
 |-------|-----------|--------|----------|---------|
 | H | 0.63 | 0.68 | 0.65 | 3788 |
 | E | 0.65 | 0.43 | 0.52 | 2551 |
@@ -186,14 +186,14 @@ Après une recherche exhaustive sur grille, les paramètres optimaux ont été i
 
 Bien que les Random Forest entraînés sur des caractéristiques **physico-chimiques locales** fournissent une référence biologiquement interprétable, ils sont intrinsèquement limités, ce qui explique directement les performances observées. Ces modèles sont fondamentalement locaux et reposent sur des fenêtres glissantes qui ne capturent que les interactions à courte portée entre résidus.
 
-Les brins bêta sont des structures fondamentalement **non locales**, car leur formation implique souvent des interactions entre des résidus éloignés dans la séquence primaire, contrairement aux hélices alpha, qui sont largement locales et peuvent être stabilisées par seulement cinq résidus consécutifs grâce aux liaisons hydrogène. De plus, une séquence donnée d’acides aminés peut adopter une hélice alpha stable de façon isolée mais former un brin bêta dans le contexte d’interactions à longue portée avec d’autres résidus éloignés. Cette distinction explique pourquoi le modèle prédit relativement bien les hélices et les coils mais éprouve des difficultés avec les brins bêta. Comme le notent Baldwin et Rose, « l’exactitude des prédictions de structure secondaire n’est que de 65–70 %. Ce fait est généralement interprété comme signifiant que la variance restante de 30–35 % est causée par des interactions non locales » [17], ce qui est cohérent avec l’exactitude Q3 d’environ 66 % obtenue par notre Random Forest.
+Les brins bêta sont des structures fondamentalement **non locales**, car leur formation implique souvent des interactions entre des résidus éloignés dans la séquence primaire, contrairement aux hélices alpha, qui sont largement locales et peuvent être stabilisées par seulement cinq résidus consécutifs grâce aux liaisons hydrogène. De plus, une séquence donnée d’acides aminés peut adopter une hélice alpha stable de façon isolée mais former un brin bêta dans le contexte d’interactions à longue portée avec d’autres résidus éloignés. Cette distinction explique pourquoi le modèle prédit relativement bien les hélices et les coils mais éprouve des difficultés avec les brins bêta. Comme le notent Baldwin et Rose, « l’Accuracy des prédictions de structure secondaire n’est que de 65–70 %. Ce fait est généralement interprété comme signifiant que la variance restante de 30–35 % est causée par des interactions non locales » [17], ce qui est cohérent avec la Q3 Accuracy d’environ 66 % obtenue par notre Random Forest.
 
 Une autre limite provient de la granularité des prédictions au niveau du résidu, qui peut fragmenter des éléments continus de structure secondaire. Les hélices et les brins bêta couvrent plusieurs résidus, mais la prédiction indépendante de chaque résidu produit souvent des motifs biologiquement incohérents.
 Par exemple, une séquence cible :
 ['C',**'H','H','H','H','H','H'**,'C','C','C','C','E','E','E','E'] peut être prédite comme : ['C',**'H','H','H'**,'C','C','E','C','C','E','E','E','E','E','E']
 ce qui produit des structures courtes et fragmentées qui ne reflètent pas des motifs réalistes. Cela est particulièrement problématique pour les hélices alpha, qui nécessitent au minimum cinq résidus consécutifs pour former une hélice stable. Si seulement trois résidus consécutifs sont prédits comme une hélice, il devient difficile de les interpréter biologiquement : faut-il les convertir en coil, les étendre pour former une hélice complète, ou les traiter comme une partie d’un brin bêta ? Ces incohérences mettent en évidence les limites des approches de prédiction purement locales et au niveau du résidu.
 
-Enfin, le modèle Random Forest lui-même présente des limites : il traite les caractéristiques comme indépendantes et est **invariant aux permutations**, de sorte qu’il ne peut pas exploiter les corrélations séquentielles ni détecter les motifs parmi les résidus voisins à l’intérieur de la fenêtre comme le pourrait un CNN ou un modèle fondé sur un transformeur. De plus, les caractéristiques d’entrée — des descripteurs physico-chimiques — ne représentent que des propriétés locales et constituent une **information redondante**. Ensemble, ces facteurs limitent naturellement les performances du modèle, ce qui rend attendu un plateau autour de 65–66 % d’exactitude pour des méthodes purement locales et fondées sur des caractéristiques.
+Enfin, le modèle Random Forest lui-même présente des limites : il traite les caractéristiques comme indépendantes et est **invariant aux permutations**, de sorte qu’il ne peut pas exploiter les corrélations séquentielles ni détecter les motifs parmi les résidus voisins à l’intérieur de la fenêtre comme le pourrait un CNN ou un modèle fondé sur un transformeur. De plus, les caractéristiques d’entrée — des descripteurs physico-chimiques — ne représentent que des propriétés locales et constituent une **information redondante**. Ensemble, ces facteurs limitent naturellement les performances du modèle, ce qui rend attendu un plateau autour de 65–66 % d’Accuracy pour des méthodes purement locales et fondées sur des caractéristiques.
 
 ### 2. Information évolutive et modèles convolutionnels (PSSM + CNN 1D)
 
@@ -224,7 +224,7 @@ Tout d’abord, l’alignement de séquences multiples est parcouru colonne par 
 
 Ensuite, les comptages sont convertis en probabilités positionnelles $P(a \mid i)$ en les divisant par le nombre de séquences dans le MSA. Par exemple, à la position 2, $P(L \mid 2)=3/4$ et $P(I \mid 2)=1/4$. Ces probabilités indiquent la fréquence d’apparition de chaque acide aminé à une position évolutive donnée.
 
-Enfin, les probabilités positionnelles sont comparées à la fréquence de fond $P(a)$ de chaque acide aminé dans une grande base de données protéiques non redondante au moyen de la formule de log-odds : $$PSSM(a, i) = \log \frac&#123;P(a \mid i)&#125;&#123;P(a)&#125;$$
+Enfin, les probabilités positionnelles sont comparées à la fréquence de fond $P(a)$ de chaque acide aminé dans une grande base de données protéiques non redondante au moyen de la formule de log-odds : $$PSSM(a, i) = \log \frac{P(a \mid i)}{P(a)}$$
 
 | AA ↓ / Pos → | 1 | 2 | 3 | 4 | 5 |
 | ------------ | ---------------------------------- | ------------------------ | -------- | -------- | -------- |
@@ -245,15 +245,15 @@ Pour la prédiction de structure secondaire, les PSSM introduisent un signal bio
 
 Afin d’exploiter la nature séquentielle des protéines, le réseau de neurones convolutif unidimensionnel (CNN) opère sur des séquences de longueur complète plutôt que sur des fenêtres locales fixes. Contrairement au Random Forest, qui repose sur des fenêtres glissantes pour capturer le contexte à courte portée, le CNN exige une forme de tenseur cohérente pour toutes les protéines tout en préservant l’ordre des résidus.
 
-Chaque acide aminé est représenté par un vecteur de caractéristiques de dimension 41. Ce vecteur est construit par concaténation de l’encodage One-Hot (OHE) de dimension 21 (20 résidus standard plus un token de padding dédié) et du profil PSSM de dimension 20 [19]. Les séquences protéiques varient en longueur, de sorte que les entrées comme les labels sont complétés par padding jusqu’à la longueur de séquence maximale du jeu de données. Ainsi, chaque protéine est convertie en un tenseur d’entrée de forme $(L_&#123;\text&#123;max&#125;&#125;, 41)$ et un tenseur de labels de forme $(L_&#123;\text&#123;max&#125;&#125;)$, les positions de padding recevant un indice spécial à ignorer lors du calcul de la perte.
+Chaque acide aminé est représenté par un vecteur de caractéristiques de dimension 41. Ce vecteur est construit par concaténation de l’encodage One-Hot (OHE) de dimension 21 (20 résidus standard plus un token de padding dédié) et du profil PSSM de dimension 20 [19]. Les séquences protéiques varient en longueur, de sorte que les entrées comme les labels sont complétés par padding jusqu’à la longueur de séquence maximale du jeu de données. Ainsi, chaque protéine est convertie en un tenseur d’entrée de forme $(L_{\text{max}}, 41)$ et un tenseur de labels de forme $(L_{\text{max}})$, les positions de padding recevant un indice spécial à ignorer lors du calcul de la perte.
 
-Pendant l’entraînement, les tenseurs d’entrée sont transposés en $(\text&#123;Batch&#125;, 41, L_&#123;\text&#123;max&#125;&#125;)$, le format attendu par les couches Conv1d de PyTorch.
+Pendant l’entraînement, les tenseurs d’entrée sont transposés en $(\text{Batch}, 41, L_{\text{max}})$, le format attendu par les couches Conv1d de PyTorch.
 
 #### Architecture CNN 1D
 
 Le réseau est constitué de trois couches convolutives 1D consécutives avec des tailles de noyaux multi-échelles (3, 7 et 11) [19] correspondant à différentes longueurs de motifs structuraux locaux, augmentant progressivement le nombre de filtres de 128 à 256 puis 512. Des couches de dropout (taux de 0.5) suivent les deux premières convolutions afin de limiter le surapprentissage. La couche de classification finale est une convolution 1D positionnelle de taille de noyau un, produisant des logits sur les trois classes de structure secondaire (H, E, C) pour chaque résidu. Un padding est appliqué afin de maintenir la longueur de séquence originale tout au long des couches convolutives.
 
-Cette architecture a été choisie pour équilibrer l’interprétabilité biologique et l’efficacité computationnelle : l’utilisation de tailles de noyaux multiples (3, 7, 11) permet au modèle de refléter simultanément l’échelle des interactions à courte portée et d’analyser des segments contextuels plus longs (jusqu’à 11 résidus), essentiels pour définir les brins β. L’augmentation progressive du nombre de filtres permet une extraction hiérarchique des caractéristiques, et l’absence de pooling préserve l’information positionnelle essentielle à la classification au niveau du résidu. En combinant l’ordre de la séquence et les profils évolutifs via les PSSM, le réseau peut exploiter à la fois le contexte local des résidus et la conservation évolutive afin d’améliorer l’exactitude de prédiction de la structure secondaire.
+Cette architecture a été choisie pour équilibrer l’interprétabilité biologique et l’efficacité computationnelle : l’utilisation de tailles de noyaux multiples (3, 7, 11) permet au modèle de refléter simultanément l’échelle des interactions à courte portée et d’analyser des segments contextuels plus longs (jusqu’à 11 résidus), essentiels pour définir les brins β. L’augmentation progressive du nombre de filtres permet une extraction hiérarchique des caractéristiques, et l’absence de pooling préserve l’information positionnelle essentielle à la classification au niveau du résidu. En combinant l’ordre de la séquence et les profils évolutifs via les PSSM, le réseau peut exploiter à la fois le contexte local des résidus et la conservation évolutive afin d’améliorer l’Accuracy de prédiction de la structure secondaire.
 
 #### Résultats et discussion
 
@@ -261,13 +261,13 @@ Cette architecture a été choisie pour équilibrer l’interprétabilité biolo
 
 | Métrique | Valeur |
 |-------------------|--------|
-| Exactitude Q3 | **82.56%** |
-| Exactitude équilibrée | **83%** |
-| Macro F1 | **83%%** |
+| Q3 Accuracy | **82.56%** |
+| Balanced Accuracy | **83%** |
+| Macro F1-score | **83%%** |
 
 **Performances par classe**
 
-| Classe | Précision | Rappel | Score F1 | Effectif |
+| Classe | Précision | Recall | F1-score | Effectif |
 |-------|-----------|--------|----------|---------|
 | H | 0.85 | 0.86 | 0.85 | 3788 |
 | E | 0.83 | 0.77 | 0.80 | 2551 |
@@ -305,13 +305,13 @@ Le transformeur fondé sur ProtBERT produit les performances globales suivantes 
 
 | Métrique | Valeur |
 | ----------------- | ------ |
-| Exactitude | 0.8223 |
-| Exactitude équilibrée | 0.8149 |
-| Macro F1 | 0.8156 |
+| Accuracy | 0.8223 |
+| Balanced Accuracy | 0.8149 |
+| Macro F1-score | 0.8156 |
 
 **Performances par classe :**
 
-| Classe | Précision | Rappel | Score F1 | Effectif |
+| Classe | Précision | Recall | F1-score | Effectif |
 | ---------------- | --------- | ------ | -------- | ------- |
 | H | 0.84 | 0.84 | 0.84 | 3788 |
 | E | 0.78 | 0.77 | 0.78 | 2551 |
@@ -319,5 +319,5 @@ Le transformeur fondé sur ProtBERT produit les performances globales suivantes 
 | **Moyenne macro** | 0.82 | 0.81 | 0.82 | 11656 |
 | **Moyenne pondérée** | 0.82 | 0.82 | 0.82 | 11656 |
 
-Les prédicteurs classiques fondés sur les PSSM rapportent des métriques similaires (exactitude Q3 ~ 82.5 %, exactitude équilibrée ~ 83 %, macro F1 ~83 %).
+Les prédicteurs classiques fondés sur les PSSM rapportent des métriques similaires (Q3 Accuracy ~ 82.5 %, Balanced Accuracy ~ 83 %, Macro F1-score ~83 %).
 Les embeddings de ProtBERT encodent des **informations au niveau du résidu et à longue portée dans la séquence**, incluant des motifs appris à travers des millions de protéines, qui capturent des signaux évolutifs et structuraux implicites.

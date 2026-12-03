@@ -97,7 +97,7 @@ La figure ci-dessous illustre ce déséquilibre (noter l’échelle logarithmiqu
 
 ![Distribution des classes](/restitutions/crop-classification/class-distribution.png)
 
-Cette asymétrie peut affecter significativement les métriques d’évaluation : en particulier, l’exactitude peut être trompeuse, car le modèle peut atteindre une forte exactitude en favorisant les classes dominantes. Nous rapportons donc également des métriques moyennées par macro (précision, rappel, score F1) qui traitent toutes les classes de manière égale, indépendamment de leur fréquence.
+Cette asymétrie peut affecter significativement les métriques d’évaluation : en particulier, l’Accuracy peut être trompeuse, car le modèle peut atteindre une Accuracy élevée en favorisant les classes dominantes. Nous rapportons donc également des métriques moyennées par macro (Precision, Recall, F1-score) qui traitent toutes les classes de manière égale, indépendamment de leur fréquence.
 
 ### Stratégie de séparation entraînement / validation / test
 
@@ -140,17 +140,17 @@ La sortie finale est constituée de logits de classes par pixel, de forme [B, nu
 
 #### Résultats :
 
-Exactitude globale = le ratio de pixels correctement classés sur le nombre total de pixels
+Global Accuracy = le ratio de pixels correctement classés sur le nombre total de pixels
 
-Précision, rappel et score F1 (macro) = moyennes sur toutes les classes (c’est-à-dire moyenne non pondérée sur les classes) :
+Precision, Recall et F1-score (macro) = moyennes sur toutes les classes (c’est-à-dire moyenne non pondérée sur les classes) :
 
 | **Métrique** | **Score** |
 |-------------------|---------|
-| Perte moyenne | 0.5222 |
-| Exactitude globale | 0.8721 |
-| Précision macro | 0.4099 |
-| Rappel macro | 0.3544 |
-| Score F1 macro | 0.3516 |
+| Average Loss | 0.5222 |
+| Global Accuracy | 0.8721 |
+| Macro Precision | 0.4099 |
+| Macro Recall | 0.3544 |
+| Macro F1-score | 0.3516 |
 
 ![Prédictions](/restitutions/crop-classification/cnn-predictions.png)
 ![Vérité terrain](/restitutions/crop-classification/ground-truth.png)
@@ -165,11 +165,11 @@ Nous utilisons des données aplaties pixel par pixel. Chaque vecteur d’entrée
 
 | **Métrique** | **Score** |
 | --------------- | --------- |
-| Perte moyenne | 0.7358 |
-| Exactitude globale | 0.8045 |
-| Précision macro | 0.3543 |
-| Rappel macro | 0.2303 |
-| Score F1 macro | 0.2524 |
+| Average Loss | 0.7358 |
+| Global Accuracy | 0.8045 |
+| Macro Precision | 0.3543 |
+| Macro Recall | 0.2303 |
+| Macro F1-score | 0.2524 |
 
 ## Bibliographie
 
