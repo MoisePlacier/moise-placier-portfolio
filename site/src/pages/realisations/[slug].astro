@@ -11,19 +11,29 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 const { realisation } = Astro.props as { realisation: CollectionEntry<"realisations"> };
 const { Content } = await render(realisation);
+const isScientificDocument = realisation.id === "protein-secondary-structure";
 ---
 
 <BaseLayout title={`${realisation.data.title} — Moïse Placier`} description={realisation.data.description}>
-  <section class="editorial-hero shell">
-    <a class="back-link" href={withBase("/realisations/")}>← Toutes les réalisations</a>
-    <span class="eyebrow">{realisation.data.category} · {realisation.data.date}</span>
-    <h1>{realisation.data.title}</h1>
-    <p>{realisation.data.description}</p>
-    <ul class="editorial-tags" aria-label="Thématiques">
-      {realisation.data.tags.map((tag: string) => <li>{tag}</li>)}
-    </ul>
-  </section>
-  <article class="shell editorial-article">
-    <Content />
-  </article>
+  {isScientificDocument ? (
+    <article class="shell editorial-article scientific-document">
+      <a class="back-link" href={withBase("/realisations/")}>← Toutes les réalisations</a>
+      <Content />
+    </article>
+  ) : (
+    <>
+      <section class="editorial-hero shell">
+        <a class="back-link" href={withBase("/realisations/")}>← Toutes les réalisations</a>
+        <span class="eyebrow">{realisation.data.category} · {realisation.data.date}</span>
+        <h1>{realisation.data.title}</h1>
+        <p>{realisation.data.description}</p>
+        <ul class="editorial-tags" aria-label="Thématiques">
+          {realisation.data.tags.map((tag: string) => <li>{tag}</li>)}
+        </ul>
+      </section>
+      <article class="shell editorial-article">
+        <Content />
+      </article>
+    </>
+  )}
 </BaseLayout>

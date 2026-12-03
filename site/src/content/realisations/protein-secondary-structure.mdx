@@ -1,0 +1,323 @@
+---
+title: "Prédiction de la structure secondaire des protéines : des signaux biologiques aux approches d’apprentissage avancées"
+description: Ce projet étudie la prédiction de la structure secondaire des protéines à partir de leur séquence primaire et compare Random Forest, CNN 1D et modèles de langage spécialisés pour les protéines.
+date: "2025"
+category: "Étude de cas · bioinformatique & apprentissage profond"
+cover: /visuals/project-protein-structure.webp
+coverAlt: Passage d’une séquence protéique à sa structure repliée
+tags:
+  - Bioinformatique
+  - Structures protéiques
+  - Random Forest
+  - CNN 1D
+  - ProtBERT
+featured: true
+---
+
+# Prédiction de la structure secondaire des protéines : des signaux biologiques aux approches d’apprentissage avancées
+
+## Résumé du projet
+
+Ce projet étudie la **prédiction de la structure secondaire des protéines (PSSP)** à partir de la séquence primaire d’acides aminés, en associant la séquence linéaire de résidus (structure primaire) à une annotation unidimensionnelle des états locaux de repliement (structure secondaire). Nous évaluons l’impact de différents descripteurs biologiques et comparons trois stratégies de modélisation principales : **Random Forest**, **réseaux de neurones convolutifs 1D (CNN)** et **modèles de langage spécialisés pour les protéines (BERT)**.
+
+## L’équipe du projet
+
+| Nom | Rôle | Affiliation | GitHub | LinkedIn |
+| :--- | :--- | :--- | :--- | :--- |
+| **BOULET Faustine** | Étudiante ingénieure agronome | Institut Agro Rennes | [GitHub](https://github.com/faustineboulet) | [LinkedIn](https://www.linkedin.com/in/faustine-boulet-066451246/) |
+| **BEAUFILS Constance** | Étudiante ingénieure agronome | Institut Agro Rennes | [GitHub](https://github.com/constancebfls) | [LinkedIn](https://www.linkedin.com/in/constance-beaufils-940672259/) |
+| **PLACIER Moïse** | Étudiant ingénieur agronome | Institut Agro Rennes & ENSAT | [GitHub](https://github.com/MoisePlacier) | [LinkedIn](www.linkedin.com/in/moïse-placier-9639bb24b) |
+
+## Introduction
+
+Les protéines jouent des rôles importants pour les organismes vivants en raison de la diversité de leurs fonctions : elles peuvent par exemple agir comme catalyseurs du métabolisme cellulaire, jouer un rôle essentiel dans la réplication de l’ADN, former des structures cellulaires, constituer des tissus vivants et produire des anticorps pour le système immunitaire [1].
+Les protéines présentent quatre niveaux de structure distincts : la structure primaire, la structure secondaire, la structure tertiaire et la structure quaternaire.
+
+### Définitions
+
+La **structure primaire** d’une protéine désigne la séquence linéaire d’acides aminés (résidus) qui la compose.
+
+La **structure secondaire** décrit l’organisation locale du squelette de la protéine. La plupart des résidus adoptent l’une de deux conformations régulières : les **hélices alpha** et les **brins bêta**.
+
+Pour la modélisation, nous simplifions les huit catégories standard de structure secondaire en trois classes :
+**H** pour hélice (incluant l’hélice 3-10 « G » et l’hélice π « I », associées à « H »).
+**E** pour brin β (incluant le pont β « B »)
+**C** pour coil (tours « T », coudes « S », boucles « L »).
+
+La **structure tertiaire** d’une protéine désigne la conformation tridimensionnelle globale d’un polypeptide.
+
+La **structure quaternaire** d’une protéine est constituée de plusieurs chaînes polypeptidiques qui s’assemblent.
+
+### Pourquoi se concentrer sur une prédiction fondée sur la séquence ?
+
+Les protéines fonctionnent différemment les unes des autres en raison de variations de leurs structures, principalement liées aux repliements qui composent les diverses structures tertiaires [2,3]. Puisque la fonction d’une protéine particulière est influencée par sa structure tertiaire, comprendre cette structure tertiaire est nécessaire pour révéler sa fonctionnalité.
+
+Un principe central de la biophysique moléculaire est que la séquence d’acides aminés détermine en grande partie le repliement tridimensionnel final, un concept soutenu à la fois expérimentalement et théoriquement, connu sous le nom de dogme d’Anfinsen [4]. Ce dogme affirme que la structure tridimensionnelle d’une protéine native est déterminée par sa séquence primaire d’acides aminés. La prédiction de la structure à partir de la séquence devient ainsi un objectif computationnel attractif, d’autant plus que le séquençage d’une protéine est beaucoup plus simple, plus rapide et moins coûteux que la détermination expérimentale de sa structure.
+
+Cependant, il s’avère que la prédiction de la structure des protéines à partir de la séquence n’est pas si simple. Cela s’explique par un second concept, appelé paradoxe de Levinthal [5]. Le paradoxe classique de Levinthal illustre bien l’explosion combinatoire des conformations possibles : si chaque résidu peut adopter approximativement trois états stables, une protéine de 101 acides aminés aurait ∼3^100 conformations potentielles. Ainsi, trouver l’état replié natif d’une protéine par une recherche aléatoire parmi toutes les configurations possibles peut prendre un temps extrêmement long.
+
+### Pourquoi prédire la structure secondaire ?
+
+La prédiction de la structure secondaire des protéines (PSSP) est l’une des tâches subsidiaires de la prédiction de structure protéique et est considérée comme une étape intermédiaire de la prédiction de la structure tertiaire. Si la structure secondaire d’une protéine peut être déterminée avec précision, elle aide à prédire diverses propriétés structurales utiles à la prédiction de la structure tertiaire.
+
+Nous nous concentrons donc sur la prédiction de structure secondaire car elle simplifie à la fois la modélisation et l’évaluation, tout en conservant une sortie unidimensionnelle très informative pour comprendre le repliement et guider la prédiction de structure tertiaire.
+
+## Jeu de données : ProteinNet
+
+Ce projet utilise **ProteinNet**, un jeu de données organisé conçu pour standardiser les benchmarks d’apprentissage automatique pour la prédiction de structure protéique, en reproduisant le protocole d’évaluation du challenge CASP [6]. Il fournit des séquences protéiques, des structures (secondaires et tertiaires), des alignements de séquences multiples (MSA), des matrices de scores spécifiques à la position (PSSM) ainsi que des séparations standardisées entre entraînement / validation / test. ProteinNet s’appuie sur les évaluations biennales CASP, qui réalisent des prédictions à l’aveugle de structures protéiques récemment résolues mais encore indisponibles publiquement, afin de proposer des jeux de test repoussant les frontières de la méthodologie computationnelle.
+
+Il est organisé en une série de jeux de données, couvrant CASP 7 à 12 (sur une période de dix ans), afin de fournir une gamme de tailles de jeux de données permettant d’évaluer de nouvelles méthodes dans des régimes relativement pauvres ou riches en données.
+Nous avons choisi de concentrer le développement et l’évaluation de notre modèle spécifiquement sur les données historiques de l’évaluation CASP 8, incluses dans le jeu de données complet ProteinNet.
+
+L’ensemble du jeu de données ProteinNet CASP8 n’est pas inclus dans le dépôt car sa taille dépasse les limites de stockage de GitHub (environ 5 Go). Afin d’assurer une reproductibilité complète, le jeu de données peut être consulté et téléchargé à la source suivante : [JEU DE DONNÉES](https://github.com/aqlaboratory/proteinnet)
+
+### Caractéristiques des jeux de données protéiques
+
+Les jeux de données protéiques diffèrent fondamentalement des jeux de données classiques d’apprentissage automatique, et ces différences affectent profondément l’entraînement, l’évaluation et la généralisation.
+
+**Nature non I.I.D. et couplage évolutif**
+
+Les protéines ne sont pas des échantillons indépendants. Elles sont issues de processus évolutifs et partagent donc des relations phylogénétiques. De nombreuses protéines d’un jeu de données présentent une homologie détectable, ce qui viole l’hypothèse i.i.d. sur laquelle reposent la plupart des modèles de ML. Deux séquences peuvent partager un ancêtre commun même si elles diffèrent par leur fonction, ce qui rend les séparations naïves de jeux de données trompeuses.
+
+**Forte redondance structurale et séquentielle**
+
+Les protéines homologues peuvent dépasser 90 % d’identité de séquence, ce qui signifie qu’elles sont presque identiques au niveau des résidus. Ce niveau de redondance n’a pas d’équivalent dans les domaines courants du ML, tels que la vision, où des classes similaires restent distinctes au niveau des pixels. Sans contrôle approprié de cette redondance, les modèles mémorisent trivialement des exemples homologues au lieu d’apprendre la biophysique sous-jacente du repliement.
+
+### Impact sur l’entraînement en apprentissage automatique
+
+Ces caractéristiques des jeux de données créent plusieurs écueils qui doivent être explicitement atténués.
+
+**Risque sévère de surapprentissage**
+
+Si les ensembles d’entraînement, de validation et de test partagent des protéines ayant plus de 30–40 % d’identité de séquence, un modèle peut atteindre une forte exactitude simplement en mémorisant des homologues proches. Cela conduit à des performances trompeusement élevées, en particulier sur la structure à courte portée, sans compréhension réelle des contraintes de repliement. Lorsqu’une fuite d’homologues survient, un modèle ne généralise pas le processus de repliement et échouera à prédire les structures de protéines réellement nouvelles, telles que des protéines d’espèces sous-échantillonnées ou de jeux de données métagénomiques nouvellement séquencés. Cela compromet l’utilité biologique du prédicteur.
+
+### Solutions mises en œuvre
+
+ProteinNet emploie plusieurs mécanismes pour éviter ces écueils.
+
+**Séparation tenant compte de l’homologie par regroupement de séquences pour la séparation entre entraînement et validation**
+
+Les séparations du jeu de données ne sont pas aléatoires mais fondées sur le regroupement par identité de séquence. Des outils tels que jackHMMER [7] regroupent les protéines selon leur similarité, en garantissant que les groupes affectés à l’entraînement ne recouvrent pas ceux affectés à la validation. Cela préserve l’indépendance évolutive entre les plis et fournit des estimations de performance plus réalistes.
+
+**Évaluation à l’aveugle via le protocole CASP**
+
+ProteinNet utilise le cadre d’évaluation CASP (Critical Assessment of Structure Prediction) [8], dans lequel les modèles sont testés sur des structures protéiques qui n’étaient pas disponibles publiquement au moment de l’entraînement. Cela garantit une évaluation transparente et non biaisée de la généralisation. CASP reste le benchmark de référence pour la prédiction de structure.
+
+## Entrées biologiques et stratégie de modélisation
+
+### 1. Modèle local : caractéristiques physico-chimiques + Random Forest (référence)
+
+Notre stratégie de modélisation initiale exploite les propriétés physico-chimiques intrinsèques des acides aminés individuels et leur contexte séquentiel immédiat afin de prédire la structure secondaire. En utilisant une approche par fenêtre glissante, nous capturons les interactions locales qui déterminent la formation des hélices et des coils. Ce cadre fournit une référence simple tout en restant biologiquement informée.
+
+#### Prétraitement des données pour le Random Forest
+
+Afin de préparer les données d’entrée pour notre modèle Random Forest, chaque séquence protéique est d’abord segmentée en fenêtres chevauchantes de taille 11, de sorte que pour une séquence de longueur $L$, $L$ fenêtres sont générées, chacune centrée sur un unique résidu. Dans chaque fenêtre, les acides aminés individuels sont représentés sous forme de vecteurs de descripteurs physico-chimiques issus de la [base de données AAindex1](https://www.genome.jp/aaindex/). Les résidus correspondant au padding (« - ») aux extrémités de la séquence se voient attribuer des vecteurs remplis de zéros afin de conserver une dimensionnalité constante. Les descripteurs de tous les résidus d’une fenêtre sont ensuite concaténés pour former un unique vecteur de caractéristiques aplati, qui préserve l’information contextuelle locale autour de chaque résidu tout en produisant un format tabulaire compatible avec les modèles classiques d’apprentissage automatique.
+
+Nous avons sélectionné des descripteurs qui influencent la formation de la structure secondaire :
+
+1) **Hydrophobicité / hydrophilie**
+
+Détermine le repliement des hélices et la stabilité interne des brins bêta.
+
+- Indice d’hydrophobicité ARGP820101 [9]
+
+2) **Volume / taille de la chaîne latérale**
+
+Les effets stériques peuvent favoriser les boucles plutôt que les hélices compactes.
+
+- Volume du résidu BIGC670101 [10]
+- Largeur maximale de la chaîne latérale FAUJ880106 [11]
+
+3) **Polarité**
+
+Influence les liaisons hydrogène et l’exposition au solvant.
+
+- Polarisabilité CHAM820101 [12]
+- Polarité GRAR740102 [13]
+- Polarité moyenne RADA880108 [14]
+
+4) **Charge**
+
+L’électrostatique locale affecte la formation des hélices et des brins bêta.
+
+- Charge positive FAUJ880111 [11]
+- Charge négative FAUJ880112 [11]
+
+5) **Flexibilité / rigidité**
+
+La glycine est flexible, la proline rigide ; cela affecte la formation des boucles et des coins.
+
+- Indice de flexibilité BHAR880101 [15]
+
+6) **Potentiel de liaison hydrogène**
+
+La capacité à donner / accepter des liaisons H stabilise les hélices et les brins.
+
+- Paramètre de transfert de charge CHAM830107 [16]
+- Nombre de donneurs de liaisons hydrogène FAUJ880109 [11]
+
+Après ce pipeline de prétraitement, nous obtenons un jeu de données tabulaire complet adapté à l’entraînement d’un Random Forest. Pour une fenêtre glissante de taille 11, chaque résidu est représenté par 11 × 11 = **121 caractéristiques**, reflétant la concaténation de 11 descripteurs physico-chimiques sur le contexte séquentiel local. L’ensemble d’entraînement résultant comprend **2 270 581 fenêtres**, avec des labels de structure secondaire répartis en **1 011 153 coils (C)**, **472 863 brins bêta (E)** et **786 565 hélices (H)**.
+
+#### Entraînement du modèle
+
+Pour entraîner efficacement notre classifieur Random Forest, nous avons d’abord extrait un sous-ensemble représentatif de **200 000 fenêtres** de l’ensemble d’entraînement, stratifié selon les labels de structure secondaire afin de préserver les distributions de classes (C : 1 011 153 ; E : 472 863 ; H : 786 565). Ce sous-ensemble a été utilisé pour un **réglage rapide des hyperparamètres**, permettant une exploration systématique du nombre d’estimateurs, de la profondeur des arbres, du nombre minimal d’échantillons par feuille et du nombre de caractéristiques considérées à chaque séparation. Chaque combinaison d’hyperparamètres a été évaluée sur un ensemble de validation retenu à l’aide de plusieurs métriques, dont l’exactitude Q3 (la fraction des résidus correctement classés dans les trois classes de structure secondaire H, E et C), l’exactitude Q3 équilibrée et le score macro F1.
+
+Après une recherche exhaustive sur grille, les paramètres optimaux ont été identifiés comme **200 arbres**, une **profondeur maximale de 20**, un **minimum de 1 échantillon par feuille** et la racine carrée du nombre de caractéristiques considérées à chaque séparation. Une fois ces hyperparamètres déterminés, le Random Forest final a été entraîné sur l’ensemble complet des données d’entraînement et persisté sur disque.
+
+#### Résultats et discussion
+
+**Métriques globales**
+
+| Métrique | Valeur |
+|-------------------|--------|
+| Exactitude Q3 | 0.665 |
+| Exactitude équilibrée | 0.626 |
+| Macro F1 | 0.633 |
+
+**Performances par classe**
+
+| Classe | Précision | Rappel | Score F1 | Effectif |
+|-------|-----------|--------|----------|---------|
+| H | 0.63 | 0.68 | 0.65 | 3788 |
+| E | 0.65 | 0.43 | 0.52 | 2551 |
+| C | 0.69 | 0.77 | 0.73 | 5317 |
+| **Moyenne macro** | 0.66 | 0.63 | 0.63 | 11656 |
+| **Moyenne pondérée** | 0.66 | 0.66 | 0.66 | 11656 |
+
+Bien que les Random Forest entraînés sur des caractéristiques **physico-chimiques locales** fournissent une référence biologiquement interprétable, ils sont intrinsèquement limités, ce qui explique directement les performances observées. Ces modèles sont fondamentalement locaux et reposent sur des fenêtres glissantes qui ne capturent que les interactions à courte portée entre résidus.
+
+Les brins bêta sont des structures fondamentalement **non locales**, car leur formation implique souvent des interactions entre des résidus éloignés dans la séquence primaire, contrairement aux hélices alpha, qui sont largement locales et peuvent être stabilisées par seulement cinq résidus consécutifs grâce aux liaisons hydrogène. De plus, une séquence donnée d’acides aminés peut adopter une hélice alpha stable de façon isolée mais former un brin bêta dans le contexte d’interactions à longue portée avec d’autres résidus éloignés. Cette distinction explique pourquoi le modèle prédit relativement bien les hélices et les coils mais éprouve des difficultés avec les brins bêta. Comme le notent Baldwin et Rose, « l’exactitude des prédictions de structure secondaire n’est que de 65–70 %. Ce fait est généralement interprété comme signifiant que la variance restante de 30–35 % est causée par des interactions non locales » [17], ce qui est cohérent avec l’exactitude Q3 d’environ 66 % obtenue par notre Random Forest.
+
+Une autre limite provient de la granularité des prédictions au niveau du résidu, qui peut fragmenter des éléments continus de structure secondaire. Les hélices et les brins bêta couvrent plusieurs résidus, mais la prédiction indépendante de chaque résidu produit souvent des motifs biologiquement incohérents.
+Par exemple, une séquence cible :
+['C',**'H','H','H','H','H','H'**,'C','C','C','C','E','E','E','E'] peut être prédite comme : ['C',**'H','H','H'**,'C','C','E','C','C','E','E','E','E','E','E']
+ce qui produit des structures courtes et fragmentées qui ne reflètent pas des motifs réalistes. Cela est particulièrement problématique pour les hélices alpha, qui nécessitent au minimum cinq résidus consécutifs pour former une hélice stable. Si seulement trois résidus consécutifs sont prédits comme une hélice, il devient difficile de les interpréter biologiquement : faut-il les convertir en coil, les étendre pour former une hélice complète, ou les traiter comme une partie d’un brin bêta ? Ces incohérences mettent en évidence les limites des approches de prédiction purement locales et au niveau du résidu.
+
+Enfin, le modèle Random Forest lui-même présente des limites : il traite les caractéristiques comme indépendantes et est **invariant aux permutations**, de sorte qu’il ne peut pas exploiter les corrélations séquentielles ni détecter les motifs parmi les résidus voisins à l’intérieur de la fenêtre comme le pourrait un CNN ou un modèle fondé sur un transformeur. De plus, les caractéristiques d’entrée — des descripteurs physico-chimiques — ne représentent que des propriétés locales et constituent une **information redondante**. Ensemble, ces facteurs limitent naturellement les performances du modèle, ce qui rend attendu un plateau autour de 65–66 % d’exactitude pour des méthodes purement locales et fondées sur des caractéristiques.
+
+### 2. Information évolutive et modèles convolutionnels (PSSM + CNN 1D)
+
+Cette sous-section introduit les descripteurs évolutifs, en particulier les matrices de scores spécifiques à la position (PSSM) dérivées d’alignements de séquences multiples, largement utilisées dans les prédicteurs de structure secondaire.
+
+#### L’entrée biologique : PSSM
+
+Une matrice de scores spécifique à la position (PSSM) fournit un profil évolutif pour chaque position de résidu au sein d’une séquence protéique. Pour chaque position $i$ et chaque acide aminé $a$, la PSSM encode une probabilité ou un score de substitution $P(a \mid i)$ dérivé d’un alignement de séquences multiples (MSA). Un MSA est un agencement matriciel de séquences homologues où chaque ligne représente une séquence et où les colonnes alignent les résidus considérés comme évolutivement équivalents.
+
+Supposons que nous ayons le MSA suivant pour un segment protéique de longueur 5 :
+
+| Séquence | 1 | 2 | 3 | 4 | 5 |
+| -------- | - | - | - | - | - |
+| S1 | A | L | K | A | V |
+| S2 | A | L | R | A | V |
+| S3 | A | I | K | A | I |
+| S4 | A | L | K | A | V |
+
+Tout d’abord, l’alignement de séquences multiples est parcouru colonne par colonne afin de compter le nombre d’occurrences de chaque acide aminé à la position $i$.
+
+| Position | A | L | I | K | R | V |
+| -------- | - | - | - | - | - | - |
+| **1** | 4 | 0 | 0 | 0 | 0 | 0 |
+| **2** | 0 | 3 | 1 | 0 | 0 | 0 |
+| **3** | 0 | 0 | 0 | 3 | 1 | 0 |
+| **4** | 4 | 0 | 0 | 0 | 0 | 0 |
+| **5** | 0 | 0 | 1 | 0 | 0 | 3 |
+
+Ensuite, les comptages sont convertis en probabilités positionnelles $P(a \mid i)$ en les divisant par le nombre de séquences dans le MSA. Par exemple, à la position 2, $P(L \mid 2)=3/4$ et $P(I \mid 2)=1/4$. Ces probabilités indiquent la fréquence d’apparition de chaque acide aminé à une position évolutive donnée.
+
+Enfin, les probabilités positionnelles sont comparées à la fréquence de fond $P(a)$ de chaque acide aminé dans une grande base de données protéiques non redondante au moyen de la formule de log-odds : $$PSSM(a, i) = \log \frac&#123;P(a \mid i)&#125;&#123;P(a)&#125;$$
+
+| AA ↓ / Pos → | 1 | 2 | 3 | 4 | 5 |
+| ------------ | ---------------------------------- | ------------------------ | -------- | -------- | -------- |
+| A | **log(4/4 / 0.05)= log(20)= 3.00** | 0 | 0 | **3.00** | 0 |
+| L | 0 | **log(3/4 / 0.05)=2.30** | 0 | 0 | 0 |
+| I | 0 | **log(1/4 / 0.05)=1.61** | 0 | 0 | **1.61** |
+| K | 0 | 0 | **2.71** | 0 | 0 |
+| R | 0 | 0 | **1.61** | 0 | 0 |
+| V | 0 | 0 | 0 | 0 | **2.30** |
+
+Si $P(a\mid i)$ est plus élevé que la fréquence de fond, le score est positif, indiquant un enrichissement évolutif de cet acide aminé à cette position. S’il est plus faible, le score est négatif. Dans l’exemple, la position 1 est fortement enrichie en A car $P(A\mid1)=1.0$ est beaucoup plus grand que la probabilité de fond $P(A)=0.05$, ce qui donne un log-odds élevé d’environ 3.00. En d’autres termes, un score PSSM positif élevé à la position $i$ pour l’acide aminé $a$ indique que $a$ apparaît plus souvent que ce qui serait attendu par hasard à cette position parmi les séquences homologues.
+
+Les PSSM utilisées dans ce projet sont dérivées du jeu de données ProteinNet, où les MSA ont été générés à l’aide de JackHMMER et pondérés avec les poids positionnels de Henikoff [18] afin de réduire l’influence de séquences étroitement apparentées.
+
+Pour la prédiction de structure secondaire, les PSSM introduisent un signal biologique fort qui n’est pas présent dans les séquences brutes d’acides aminés ni dans les descripteurs physico-chimiques. Les positions évolutivement conservées correspondent généralement à des résidus structuralement ou fonctionnellement importants, tandis que les positions tolérantes aux substitutions se trouvent souvent dans des boucles ou des régions exposées au solvant.
+
+#### Prétraitement des données pour le modèle CNN 1D
+
+Afin d’exploiter la nature séquentielle des protéines, le réseau de neurones convolutif unidimensionnel (CNN) opère sur des séquences de longueur complète plutôt que sur des fenêtres locales fixes. Contrairement au Random Forest, qui repose sur des fenêtres glissantes pour capturer le contexte à courte portée, le CNN exige une forme de tenseur cohérente pour toutes les protéines tout en préservant l’ordre des résidus.
+
+Chaque acide aminé est représenté par un vecteur de caractéristiques de dimension 41. Ce vecteur est construit par concaténation de l’encodage One-Hot (OHE) de dimension 21 (20 résidus standard plus un token de padding dédié) et du profil PSSM de dimension 20 [19]. Les séquences protéiques varient en longueur, de sorte que les entrées comme les labels sont complétés par padding jusqu’à la longueur de séquence maximale du jeu de données. Ainsi, chaque protéine est convertie en un tenseur d’entrée de forme $(L_&#123;\text&#123;max&#125;&#125;, 41)$ et un tenseur de labels de forme $(L_&#123;\text&#123;max&#125;&#125;)$, les positions de padding recevant un indice spécial à ignorer lors du calcul de la perte.
+
+Pendant l’entraînement, les tenseurs d’entrée sont transposés en $(\text&#123;Batch&#125;, 41, L_&#123;\text&#123;max&#125;&#125;)$, le format attendu par les couches Conv1d de PyTorch.
+
+#### Architecture CNN 1D
+
+Le réseau est constitué de trois couches convolutives 1D consécutives avec des tailles de noyaux multi-échelles (3, 7 et 11) [19] correspondant à différentes longueurs de motifs structuraux locaux, augmentant progressivement le nombre de filtres de 128 à 256 puis 512. Des couches de dropout (taux de 0.5) suivent les deux premières convolutions afin de limiter le surapprentissage. La couche de classification finale est une convolution 1D positionnelle de taille de noyau un, produisant des logits sur les trois classes de structure secondaire (H, E, C) pour chaque résidu. Un padding est appliqué afin de maintenir la longueur de séquence originale tout au long des couches convolutives.
+
+Cette architecture a été choisie pour équilibrer l’interprétabilité biologique et l’efficacité computationnelle : l’utilisation de tailles de noyaux multiples (3, 7, 11) permet au modèle de refléter simultanément l’échelle des interactions à courte portée et d’analyser des segments contextuels plus longs (jusqu’à 11 résidus), essentiels pour définir les brins β. L’augmentation progressive du nombre de filtres permet une extraction hiérarchique des caractéristiques, et l’absence de pooling préserve l’information positionnelle essentielle à la classification au niveau du résidu. En combinant l’ordre de la séquence et les profils évolutifs via les PSSM, le réseau peut exploiter à la fois le contexte local des résidus et la conservation évolutive afin d’améliorer l’exactitude de prédiction de la structure secondaire.
+
+#### Résultats et discussion
+
+**Métriques globales**
+
+| Métrique | Valeur |
+|-------------------|--------|
+| Exactitude Q3 | **82.56%** |
+| Exactitude équilibrée | **83%** |
+| Macro F1 | **83%%** |
+
+**Performances par classe**
+
+| Classe | Précision | Rappel | Score F1 | Effectif |
+|-------|-----------|--------|----------|---------|
+| H | 0.85 | 0.86 | 0.85 | 3788 |
+| E | 0.83 | 0.77 | 0.80 | 2551 |
+| C | 0.81 | 0.83 | 0.82 | 5317 |
+| **Moyenne macro** | 0.83 | 0.82 | 0.82 | 11656 |
+| **Moyenne pondérée** | 0.83 | 0.83 | 0.83 | 11656 |
+
+Les CNN appliquent des filtres apprenables qui se déplacent le long de la séquence, partagent leurs poids entre positions et exploitent l’invariance translationnelle (ou l’équivariance). Cela permet une meilleure capacité à apprendre des motifs de séquence locaux et des patrons conservés que les Random Forest. Cependant, les CNN restent intrinsèquement locaux. Bien que les noyaux multi-échelles (3, 7, 11) élargissent significativement les champs réceptifs, les PSSM eux-mêmes portent une information spécifique à la position mais non contextuelle ; les effets réellement à longue portée (interactions entre résidus éloignés dans la séquence) ne sont donc toujours pas représentés explicitement.
+
+De plus, les PSSM dérivées d’alignements de séquences multiples (MSA) représentent une information évolutive agrégée à chaque position, mais elles n’encodent pas implicitement la co-évolution entre résidus. Autrement dit, les corrélations entre mutations de résidus différents — qui reflètent souvent des contacts spatiaux dans la structure 3D — sont perdues dans le moyennage positionnel des PSSM.
+
+### 3. Prédiction de la structure secondaire des protéines avec ProtBERT
+
+Ce projet exploite **ProtBERT**, un modèle de langage profond pour les séquences protéiques, afin de prédire la structure secondaire au niveau des résidus (H/E/C). ProtBERT s’inspire de BERT en traitement automatique du langage naturel et est préentraîné sur plus de 100 millions de séquences protéiques non redondantes issues d’UniRef90 en utilisant une approche auto-supervisée à double tâche :
+
+- **Masked Language Modeling (MLM) :** des acides aminés aléatoires sont masqués puis reconstruits.
+- **Prédiction d’annotations Gene Ontology (GO) :** le modèle prédit des annotations fonctionnelles à partir de séquences partielles.
+
+Les embeddings de ProtBERT capturent à la fois des **motifs de séquence locaux** et un **contexte fonctionnel global**, en fournissant des vecteurs de dimension 1 024 par résidu. Ces embeddings encodent des informations physico-chimiques, évolutives et fonctionnelles, offrant un point de départ riche pour des tâches aval telles que la prédiction de structure secondaire.
+
+#### Pipeline de génération des embeddings
+
+1. Chaque séquence protéique est tokenisée au niveau du résidu et passée dans ProtBERT.
+2. Chaque résidu est associé à un embedding de dimension 1 024.
+3. Les embeddings sont sauvegardés sous forme de fichiers `.npy` par protéine, et les labels de structure secondaire correspondants sont stockés sous forme de vecteurs d’entiers.
+4. Pendant l’entraînement, les séquences sont complétées par padding pour former des batches, et les positions de padding sont masquées lors du calcul de la perte.
+
+#### Classifieur fondé sur un transformeur
+
+Afin d’adapter les embeddings de ProtBERT à la prédiction de structure secondaire, nous utilisons une **architecture légère de transformeur**. Les embeddings sont d’abord projetés dans un espace de dimension plus faible, puis traités par le transformeur afin de capturer les relations entre résidus, avant d’être transmis à un classifieur linéaire qui produit des prédictions par résidu pour H/E/C. Cette approche permet au modèle de combiner l’information contextuelle riche de ProtBERT avec les dépendances au niveau de la séquence.
+
+#### Résultats et discussion
+
+Le transformeur fondé sur ProtBERT produit les performances globales suivantes :
+
+| Métrique | Valeur |
+| ----------------- | ------ |
+| Exactitude | 0.8223 |
+| Exactitude équilibrée | 0.8149 |
+| Macro F1 | 0.8156 |
+
+**Performances par classe :**
+
+| Classe | Précision | Rappel | Score F1 | Effectif |
+| ---------------- | --------- | ------ | -------- | ------- |
+| H | 0.84 | 0.84 | 0.84 | 3788 |
+| E | 0.78 | 0.77 | 0.78 | 2551 |
+| C | 0.83 | 0.83 | 0.83 | 5317 |
+| **Moyenne macro** | 0.82 | 0.81 | 0.82 | 11656 |
+| **Moyenne pondérée** | 0.82 | 0.82 | 0.82 | 11656 |
+
+Les prédicteurs classiques fondés sur les PSSM rapportent des métriques similaires (exactitude Q3 ~ 82.5 %, exactitude équilibrée ~ 83 %, macro F1 ~83 %).
+Les embeddings de ProtBERT encodent des **informations au niveau du résidu et à longue portée dans la séquence**, incluant des motifs appris à travers des millions de protéines, qui capturent des signaux évolutifs et structuraux implicites.
