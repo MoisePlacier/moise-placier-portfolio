@@ -1,7 +1,7 @@
 schema_version: 1.0.0
 mentions_legales:
   source_id: S14
-  derniere_mise_a_jour: 20 octobre 2026
+  derniere_mise_a_jour: 4 décembre 2026
   editeur:
     nom: Moïse Placier EI
     forme_juridique: Entrepreneur individuel
@@ -20,9 +20,8 @@ mentions_legales:
   hebergement:
     statut: Hébergeur
     texte: >-
-      Ce site est hébergé par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.
-      Téléphone : +33 (0)3 20 82 73 32. Offre Hébergement Web STARTER, datacentre
-      eu-west-gra.
+      Ce site est hébergé par GitHub Pages, un service d’hébergement statique de
+      GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.
   donnees_personnelles:
     titre: Données personnelles
     texte: >-
