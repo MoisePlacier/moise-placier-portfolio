@@ -401,6 +401,7 @@ h2 { font: 400 clamp(2rem, 4vw, 3.6rem)/1 var(--serif); letter-spacing: -.045em;
 .scientific-document h1 + h2, .scientific-document h2 + p, .scientific-document h3 + p, .scientific-document h4 + p { margin-top: 0; }
 .scientific-document ul, .scientific-document ol { display: grid; gap: .55rem; margin: 1rem 0; padding-left: 1.3rem; }
 .scientific-document li::marker { color: var(--accent-strong); }
+.scientific-document img { display: block; width: 100%; max-height: 42rem; margin: 2rem 0; object-fit: contain; border: 1px solid var(--line); background: var(--cream); }
 .scientific-document table { display: block; width: 100%; overflow-x: auto; margin: 1.8rem 0; border: 1px solid var(--line); border-collapse: collapse; color: var(--ink-muted); font-size: .85rem; line-height: 1.4; white-space: nowrap; }
 .scientific-document th, .scientific-document td { padding: .7rem .85rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .scientific-document th { background: var(--cream); color: var(--ink); font-size: .74rem; letter-spacing: .03em; }

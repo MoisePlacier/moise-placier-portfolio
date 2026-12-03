@@ -11,7 +11,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 const { realisation } = Astro.props as { realisation: CollectionEntry<"realisations"> };
 const { Content } = await render(realisation);
-const isScientificDocument = realisation.id === "protein-secondary-structure";
+const isScientificDocument = ["protein-secondary-structure", "sentinel-2"].includes(realisation.id);
 ---
 
 <BaseLayout title={`${realisation.data.title} — Moïse Placier`} description={realisation.data.description}>

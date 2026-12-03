@@ -1,57 +1,209 @@
 ---
-title: Classer les cultures à partir de séries temporelles Sentinel-2
-description: Une étude de cas d’ingénierie géospatiale, de la préparation des données agricoles à une classification par deep learning.
+title: "Classification des types de cultures à partir de séries temporelles multispectrales par apprentissage profond"
+description: "Ce projet porte sur la cartographie des types de cultures au niveau du pixel à partir de séries temporelles d’images satellite multispectrales, en combinant informations temporelles et spatiales dans une architecture CNN hybride."
 date: "2025"
-category: Étude de cas · data géospatiale & agronomie
+category: "Étude de cas · données géospatiales & agronomie"
 cover: /visuals/project-crop-classification.gif
 coverAlt: Animation de séries temporelles Sentinel-2 sur des parcelles agricoles
 tags:
   - Télédétection
   - Séries temporelles
-  - Deep learning
+  - Apprentissage profond
   - Agronomie
 featured: true
 ---
 
-import MetricGrid from "../../components/realisations/MetricGrid.astro";
-import EditorialFigure from "../../components/realisations/EditorialFigure.astro";
-import EditorialCallout from "../../components/realisations/EditorialCallout.astro";
+# Classification des types de cultures à partir de séries temporelles multispectrales par apprentissage profond
 
-<section class="editorial-section">
-  <div class="editorial-section-heading">
-    <span class="eyebrow">01 · Le besoin</span>
-    <h2>Transformer des données spatiales en information exploitable.</h2>
-  </div>
-  <div class="editorial-copy">
-    <p>Cette étude de cas explore la classification des cultures à partir d’images Sentinel‑2 et du Registre parcellaire graphique 2023. L’enjeu était de construire une chaîne reproductible capable de faire dialoguer parcelles agricoles, rasters multi‑dates et modèles de classification.</p>
-    <p>Le résultat attendu n’était pas seulement un score de modèle : il fallait une démarche traçable, depuis la sélection des zones jusqu’à l’interprétation des performances sur des classes de cultures déséquilibrées.</p>
-    <MetricGrid items={[{ value: "40", label: "zones de 10 × 10 km étudiées" }, { value: "≈ 130 k", label: "parcelles agricoles intégrées" }, { value: "10 m", label: "résolution spatiale des cartes" }, { value: "+9,92", label: "points de macro‑F1 vs. XGBoost" }]} />
-  </div>
-</section>
+Ce projet porte sur la cartographie des types de cultures au niveau du pixel à partir de séries temporelles d’images satellite multispectrales. En exploitant à la fois l’information temporelle et spatiale grâce à une architecture CNN hybride, nous visons une classification précise des parcelles agricoles à travers divers paysages français. L’approche combine des convolutions 1D pour l’encodage temporel et un U-Net simplifié pour la segmentation spatiale.
 
-<section class="editorial-section">
-  <div class="editorial-section-heading">
-    <span class="eyebrow">02 · La démarche</span>
-    <h2>Rendre les séries comparables malgré les nuages.</h2>
-  </div>
-  <div class="editorial-copy">
-    <p>Les données ont été préparées à partir du RPG 2023 et de Sentinel‑2 L2A : harmonisation des systèmes de coordonnées, rasterisation des labels, filtrage des nuages via la Scene Classification Layer, composites mensuels et interpolation temporelle des lacunes.</p>
-    <p>Le pipeline produit ainsi un profil spectral régulier par pixel, nécessaire pour entraîner un CNN hybride combinant la dynamique temporelle des cultures et le contexte spatial des parcelles.</p>
-    <EditorialCallout>Ma contribution a porté sur l’extraction Sentinel‑2, la préparation du RPG, les composites temporels, l’architecture CNN et les scripts d’entraînement sur cluster.</EditorialCallout>
-  </div>
-</section>
+## Description du jeu de données
 
-<EditorialFigure src="/restitutions/crop-classification/class-distribution.png" alt="Distribution des classes de cultures dans le jeu de données" caption="La forte inégalité entre classes rend les métriques macro indispensables pour évaluer les résultats au-delà de la seule accuracy." />
+### Vérité terrain (labels de cultures)
 
-<section class="editorial-section">
-  <div class="editorial-section-heading">
-    <span class="eyebrow">03 · Les résultats</span>
-    <h2>Comparer les modèles sans sur‑interpréter les scores.</h2>
-  </div>
-  <div class="editorial-copy">
-    <p>Le CNN temporel et spatial obtient une accuracy de 87,21 % et un macro‑F1 de 35,16 %, contre 80,45 % et 25,24 % pour le modèle XGBoost de comparaison. Le gain sur la métrique macro est particulièrement utile : il traduit une meilleure prise en compte des cultures minoritaires.</p>
-    <p>Ces résultats restent présentés comme des résultats expérimentaux. Le protocole de validation et le déséquilibre des classes invitent à discuter les limites de généralisation plutôt qu’à transformer les chiffres en promesse absolue.</p>
-  </div>
-</section>
+#### Description des données
 
-<EditorialFigure src="/restitutions/crop-classification/cnn-predictions.png" alt="Carte de prédictions de cultures produite par le modèle CNN" caption="Exemple de carte produite par le modèle CNN hybride à partir des séries Sentinel‑2 préparées." />
+Pour les valeurs de vérité terrain, nous utilisons le Registre parcellaire graphique (RPG) 2023 comme source de référence. Ce jeu de données, fourni sous forme de shapefile, est constitué de polygones qui délimitent précisément les parcelles agricoles. Chaque polygone correspond à un champ individuel et contient des informations essentielles : un identifiant unique, sa surface mesurée en hectares (HA) et l’identifiant de la culture prédominante qui y a été cultivée durant la campagne 2023. La zone couverte correspond à l’ensemble du pays, avec un total de 9 797 405 parcelles.
+
+- [visualisation en ligne](https://www.geoportail.gouv.fr/donnees/registre-parcellaire-graphique-rpg-2023)
+- [lien de téléchargement](https://data.geopf.fr/telechargement/download/RPG/RPG_2-2__GPKG_LAMB93_FXX_2023-01-01/RPG_2-2__GPKG_LAMB93_FXX_2023-01-01.7z)
+
+#### Nettoyage des données
+
+Nous avons dû nettoyer l’identifiant de culture prédominante provenant des données du Registre parcellaire graphique (RPG). Si l’encodage du RPG est utile pour la Politique agricole commune (PAC), il n’est pas idéal pour notre tâche de classification.
+
+Par exemple, le RPG distingue le « maïs doux » du « maïs » par des identifiants de culture distincts. Pourtant, ces deux cultures partagent une signature spectrale presque identique, ce qui rend leur séparation peu pertinente pour notre objectif de classification. Cette classification initiale du RPG entraîne également un nombre excessivement grand de classes.
+
+En utilisant les classes définies par [Turkoglu et al.](https://arxiv.org/pdf/2102.08820), nous exploitons un ensemble de catégories de cultures plus significatives et plus distinctes spectralement, conçu par des experts. Cette approche répond efficacement à la granularité excessive du RPG : elle fusionne les cultures spectralement similaires (comme le maïs doux et le maïs) en catégories uniques et pertinentes, et réduit considérablement le nombre total de classes à une taille pratique pour notre classification.
+
+Nous avons également reprojeté le SCR des géométries de parcelles (Lambert 93 : EPSG:2154) afin de correspondre au système de projection de Sentinel-2 (WGS84 : reprojeter chaque tuile dans sa zone UTM native), garantissant une superposition précise.
+
+### Données satellitaires
+
+Nous nous appuyons sur des images Sentinel-2 de niveau 2A (réflectance de surface) : [Harmonized Sentinel-2 MSI: MultiSpectral Instrument, Level-2A (SR)](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED?hl=fr)
+
+Nous exploitons 4 bandes spectrales des satellites Sentinel-2 pour détecter les cultures. Ces bandes nous permettent d’extraire des informations détaillées sur la végétation à partir de la réflectance de la lumière à des longueurs d’onde spécifiques.
+
+#### Les bandes suivantes sont utilisées :
+
+| Bande | Nom | Résolution | Longueur d’onde (S2A / S2B) | Description |
+| ---- | ----- | ---------- | ---------------------- | --------------------------------------------------- |
+| B2 | Bleu | 10 m | 496.6 / 492.1 nm | Détection de la chlorophylle, analyse de la couverture nuageuse |
+| B3 | Vert | 10 m | 560 / 559 nm | Contraste de la végétation, analyse de la santé des plantes |
+| B4 | Rouge | 10 m | 664.5 / 665 nm | Calcul du NDVI, suivi de la croissance de la végétation |
+| B8 | PIR | 10 m | 835.1 / 833 nm | Détection de la biomasse, distinction sol / végétation |
+
+![Démo du projet](/visuals/project-crop-classification.gif)
+
+#### Nettoyage des données
+
+Afin de gérer efficacement les nuages dans nos images satellite, nous exploitons la couche de classification de scène (SCL) fournie par Sentinel-2. La SCL est une bande du produit Sentinel-2 niveau 2A qui classe chaque pixel selon son contenu (par exemple : nuage, ombre, végétation, eau, neige). Nous utilisons cette couche afin de masquer tous les pixels non classés comme végétation, sol nu ou eau (classes SCL 4 à 7), garantissant ainsi que les nuages, les ombres de nuages et les autres artefacts atmosphériques soient exclus de notre analyse.
+
+Après le masquage SCL, nous calculons une médiane pixel par pixel pour chaque mois. Puisque chaque mois fournit entre 6 et 15 images par bande pour une zone donnée, le composite médian est très robuste. Nous choisissons la médiane plutôt que la moyenne car elle est significativement moins affectée par les valeurs aberrantes qui pourraient persister même après le masquage SCL (par exemple les bords résiduels de nuages ou le bruit). Ce processus réduit également la probabilité d’avoir des « pixels absents » dus aux nuages dans nos composites mensuels.
+
+Bien que la composition par médiane minimise fortement les lacunes induites par les nuages, certaines peuvent encore survenir. Pour y remédier, nous avons mis en œuvre une stratégie d’interpolation temporelle pixel par pixel :
+
+- Pour une valeur de pixel manquante dans un mois donné : la nouvelle valeur est calculée comme la moyenne de la valeur du pixel correspondant du mois précédent et du mois suivant.
+- Pour les valeurs manquantes du premier mois de la série temporelle : nous utilisons la valeur mensuelle suivante disponible pour ce pixel.
+- Pour les valeurs manquantes du dernier mois de la série temporelle : nous utilisons la dernière valeur mensuelle précédente disponible pour ce pixel.
+
+Bien que cette interpolation implique une fonction peu élégante contenant de nombreuses boucles `for`, elle s’avère très puissante pour générer une série temporelle complète et continue d’images satellitaires.
+
+### Échantillonnage des données
+
+En raison de la grande taille de la zone couverte en France, nous avons dû réduire le jeu de données utilisé pour la modélisation. Pour y parvenir, nous avons sélectionné des zones spécifiques représentant des paysages agricoles distincts, caractérisés par des cultures prédominantes et des pratiques agricoles influencées par des conditions pédoclimatiques variées.
+
+Le tableau suivant liste ces principales zones agricoles en France, avec des villes voisines comme repères géographiques :
+
+| Zone | Région | Ville proche (référence cartographique) | Notes |
+| ------------------------------- | ---------------------- | --------------------------- | ------------------------------------------------------------- |
+| **Nord-Picardie** | Hauts-de-France | **Saint-Quentin** (Aisne) | Entouré de grandes cultures (blé, betterave sucrière, pommes de terre) |
+| **Bassin parisien** | Île-de-France / Centre | **Chartres** (Eure-et-Loir) | Cœur de la Beauce, vastes plaines céréalières |
+| **Bretagne / Pays de la Loire** | Bretagne / Vendée | **Vitré** (Ille-et-Vilaine) | Zone mixte : élevage, maïs ensilage, bocage |
+| **Sud-Ouest** | Nouvelle-Aquitaine | **Auch** (Gers) | Polyculture céréalière, maïs, tournesol |
+| **Sud-Est** | Provence, Rhône-Alpes | **Carpentras** (Vaucluse) | Vignobles, vergers, cultures maraîchères sous serre |
+| **Massif central** | Auvergne | **Riom** (Puy-de-Dôme) | Plaine de la Limagne : polyculture sur plaines volcaniques |
+| **Alsace / Lorraine** | Grand Est | **Colmar** (Haut-Rhin) | Vignobles de coteaux + cultures de plaine |
+| **Méditerranée** | Occitanie, PACA | **Béziers** (Hérault) | Vignobles, oliviers, cultures maraîchères, climat sec |
+
+Nous avons utilisé ESA WorldCover (résolution de 10 m, couverture mondiale) pour identifier des zones fortement cultivées à échantillonner. Parmi ces paysages représentatifs, nous avons sélectionné cinq zones de 10 km×10 km autour de chacune d’elles. Le jeu de données final couvre donc 40 zones au total (8 régions × 5 zones chacune), chacune couvrant 100 km^2.
+
+Nous avons ensuite extrait toutes les parcelles du RPG 2023 qui intersectent ces zones, soit un total de 130 000 parcelles d’une taille moyenne de 1,5 HA.
+Nous avons également récupéré les images satellites médianes calculées des zones étudiées pour chaque mois via l’API Google Earth Engine.
+
+Malgré cet effort pour assurer une diversité géographique, nous sommes toujours confrontés à une distribution de classes très déséquilibrée entre les types de cultures — certaines cultures sont très surreprésentées tandis que d’autres disposent de très peu d’exemples.
+
+La figure ci-dessous illustre ce déséquilibre (noter l’échelle logarithmique sur l’axe des ordonnées).
+
+![Distribution des classes](/restitutions/crop-classification/class-distribution.png)
+
+Cette asymétrie peut affecter significativement les métriques d’évaluation : en particulier, l’exactitude peut être trompeuse, car le modèle peut atteindre une forte exactitude en favorisant les classes dominantes. Nous rapportons donc également des métriques moyennées par macro (précision, rappel, score F1) qui traitent toutes les classes de manière égale, indépendamment de leur fréquence.
+
+### Stratégie de séparation entraînement / validation / test
+
+Pour chacune des huit régions agricoles décrites ci-dessus, nous avons sélectionné une zone de 10×10 km parmi les cinq disponibles pour constituer le jeu de test. Ainsi, 20 % du jeu de données est mis de côté pour les tests et chaque région est représentée dans le jeu de test.
+
+Cela nous permet d’évaluer la capacité du modèle à généraliser à des zones géographiques totalement inédites dans divers contextes agroclimatiques.
+
+Les 32 zones restantes ont été utilisées pour l’entraînement et la validation. Afin d’optimiser les performances du modèle tout en maîtrisant le coût computationnel, nous avons adopté une approche de validation croisée (CV) à 3 plis sur l’ensemble d’entraînement.
+Un nombre de plis plus élevé (par exemple, K > 3) a été évité en raison des longs temps d’entraînement associés aux modèles d’apprentissage profond sur de grands jeux de données spatio-temporels.
+
+Cette séparation tenant compte de l’espace évite toute fuite de données entre les zones d’entraînement et de test.
+
+# Modèles
+
+## Approche d’apprentissage profond :
+
+Notre modèle classe chaque pixel d’une image de série temporelle multispectrale en types de cultures, en combinant l’extraction de caractéristiques temporelles et spatiales dans une architecture CNN hybride.
+
+Entrée :
+X ∈ ℝ^[B, C=4, T, H, W] — un batch de séquences multispectrales avec 4 canaux (par exemple Rouge, Vert, Bleu, PIR), T pas de temps et des dimensions spatiales H×W.
+
+#### Étape 1 : encodage temporel (pixel par pixel)
+
+Reformater l’entrée en [B × H × W, C, T].
+Appliquer un CNN 1D indépendamment sur la séquence temporelle de chaque pixel.
+Cela capture les motifs temporels par pixel à travers les bandes spectrales et produit des embeddings de dimension D.
+
+#### Étape 2 : remise en forme en grille spatiale
+
+Reformater en [B, D, H, W], formant une pseudo-image à partir des embeddings temporels.
+
+#### Étape 3 : encodage spatial (image entière)
+
+Passer par une architecture CNN 2D (un U-Net simplifié).
+Cela capture le contexte spatial et les relations entre pixels voisins.
+
+#### Étape 4 : classification
+
+La sortie finale est constituée de logits de classes par pixel, de forme [B, num_classes, H, W].
+
+#### Résultats :
+
+Exactitude globale = le ratio de pixels correctement classés sur le nombre total de pixels
+
+Précision, rappel et score F1 (macro) = moyennes sur toutes les classes (c’est-à-dire moyenne non pondérée sur les classes) :
+
+| **Métrique** | **Score** |
+|-------------------|---------|
+| Perte moyenne | 0.5222 |
+| Exactitude globale | 0.8721 |
+| Précision macro | 0.4099 |
+| Rappel macro | 0.3544 |
+| Score F1 macro | 0.3516 |
+
+![Prédictions](/restitutions/crop-classification/cnn-predictions.png)
+![Vérité terrain](/restitutions/crop-classification/ground-truth.png)
+
+## Approche XGBoost (classification pixel par pixel)
+
+En plus du modèle d’apprentissage profond, nous avons mis en œuvre un pipeline classique d’apprentissage automatique utilisant XGBoost pour classer les pixels individuellement à partir de leurs profils temporels et spectraux.
+
+Nous utilisons des données aplaties pixel par pixel. Chaque vecteur d’entrée représente l’évolution spectrale d’un pixel au cours du temps.
+
+#### Résultats :
+
+| **Métrique** | **Score** |
+| --------------- | --------- |
+| Perte moyenne | 0.7358 |
+| Exactitude globale | 0.8045 |
+| Précision macro | 0.3543 |
+| Rappel macro | 0.2303 |
+| Score F1 macro | 0.2524 |
+
+## Bibliographie
+
+Mehmet Ozgur Turkoglu, Stefano D'Aronco, Gregor Perich, Frank Liebisch, Constantin Streit, Konrad Schindler, Jan Dirk Wegner,
+Crop mapping from image time series: Deep learning with multi-scale label hierarchies,
+Remote Sensing of Environment,
+Volume 264,2021,112603,ISSN 0034-4257,
+[DOI](https://doi.org/10.1016/j.rse.2021.112603)
+[GitHub](https://github.com/0zgur0/multi-stage-convSTAR-network)
+
+## Auteurs
+
+Giovanni Setaro - [Github](https://github.com/giovannisetaro)
+
+Noé Coursimaux - [Github](https://github.com/NoeCoursi)
+
+Moïse Placier - [Github](https://github.com/MoisePlacier)
+
+# Évaluation finale
+
+### Note : 1.0 (97 %)
+### Évalué le : lundi 21 juillet 2025, 18:57
+### Évaluateur : Teodor Chiaburu
+
+### Retour
+
+« Travail remarquable !
+J’apprécie beaucoup le fait que vous ayez étudié un article et tenté de comparer vos résultats aux leurs !
+Problème réellement non trivial à résoudre.
+Collecte et prétraitement des données très approfondis (excellente imputation pour la suppression des nuages).
+Très bonne exploration et visualisation des données.
+Routine d’entraînement approfondie sur le cluster.
+Séparations correctes pour préserver la diversité des zones.
+Tag manquant (-1P) – vous l’aviez dans un commit final « v 1.0 » ;^)
+Très bonne structure du dépôt (les matrices de confusion dans src/Comparison.ipynb auraient pu être plus soignées ;^)
+Très bon travail sur les diapositives !
+Réponses aux questions (bandes spectrales de Sentinel-2) (-2P) »
