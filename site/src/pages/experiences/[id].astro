@@ -72,16 +72,18 @@ const returnHref = `/experiences/#experience-${experience.id}`;
     </section>
   )}
 
-  <section class:list={["shell", "detail-content", isGskExperience && "gsk-detail-content"]}>
-    <div class="detail-intro">
-      <span class="eyebrow">Réalisations</span>
-      <h2>{isGskExperience ? "Développement d’outils d’analyse, d’optimisation et d’aide à la décision pour les procédés de fabrication d’antigènes." : "Ce qui a été mené."}</h2>
-      {isGskExperience && (
-        <figure class="gsk-team-photo">
-          <img src={withBase("/visuals/experience-gsk-team.webp")} alt="Équipe GSK en tenue de salle blanche" loading="lazy" decoding="async" />
-        </figure>
-      )}
-    </div>
+  <section class:list={["shell", "detail-content", isGskExperience && "gsk-detail-content", isInsermExperience && "inserm-detail-content"]}>
+    {!isInsermExperience && (
+      <div class="detail-intro">
+        <span class="eyebrow">Réalisations</span>
+        <h2>{isGskExperience ? "Développement d’outils d’analyse, d’optimisation et d’aide à la décision pour les procédés de fabrication d’antigènes." : "Ce qui a été mené."}</h2>
+        {isGskExperience && (
+          <figure class="gsk-team-photo">
+            <img src={withBase("/visuals/experience-gsk-team.webp")} alt="Équipe GSK en tenue de salle blanche" loading="lazy" decoding="async" />
+          </figure>
+        )}
+      </div>
+    )}
     <div class="realisation-list">
       {experience.realisations.map((realisation: any, index: number) => {
         const skills = skillsFor(realisation);

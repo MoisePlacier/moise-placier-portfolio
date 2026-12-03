@@ -21,98 +21,30 @@ experiences:
   - sante_recherche
   - biostatistique
   realisations:
-  - id: inserm_pipeline
-    description_factuelle: 
-      Conception et développement d'une chaîne de
-      traitement reproductible pour l'intégration,
-      l'harmonisation et la structuration de données
-      hospitalières longitudinales en vue d'analyses
-      de recherche clinique.
+  - id: inserm_dynamique
+    description_factuelle: >-
+      Adaptation d’un modèle dynamique latent en temps continu pour décrire les
+      trajectoires de créatinine et caractériser la récupération rénale après
+      insuffisance rénale aiguë.
     perimetre_ou_resultats: >-
-      Construction d'un entrepôt de données analytique
-      à partir de 37 Go de données cliniques,
-      biologiques, administratives et médicamenteuses
-      issues du système d'information des HUG.
-      Conversion et partitionnement
-      des données au format Parquet, traitement et
-      extraction en SQL avec DuckDB, puis exploitation
-      des jeux analytiques sous R. Harmonisation des
-      nomenclatures, unités et structures de données,
-      contrôles de qualité.
-      Constitution des cohortes selon les critères
-      d'éligibilité et les fenêtres temporelles
-      propres à chaque protocole. Paramétrage des
-      règles d'extraction dans des fichiers YAML
-      versionnés et documentation des variables utilisés,
-      transformations et traitements.
-    
+      Travail de modélisation longitudinale fondé sur des équations
+      différentielles stochastiques. Le modèle représente une trajectoire latente
+      continue, observée à travers des mesures de créatinine recueillies à des
+      temps irréguliers. Son adaptation permet d’articuler la dynamique propre à
+      chaque patient, l’incertitude de mesure et l’hétérogénéité des parcours de
+      soins, afin d’estimer des profils de récupération rénale plutôt que de
+      résumer les données par quelques valeurs ponctuelles. L’implémentation et
+      les analyses associées sont menées sous R ; ce travail constitue une base
+      méthodologique pour un projet de publication potentiel.
     mobilisations:
-      - id: mob_inserm_pipeline_etl
-        competence_id: etl
-        ressources:
-          - ressource_id: architecture_donnees
-            manifestations:
-              - id: man_inserm_architecture
-                description: >-
-                  Conception d'un entrepôt analytique local avec DuckDB pour exploiter
-                  environ 37 Go de données hospitalières provenant de systèmes hétérogènes
-                  (données cliniques, administratives, laboratoire etc...).
-          - ressource_id: sql
-            manifestations:
-              - id: man_inserm_sql
-                description: >-
-                  Développement de requêtes SQL pour les jointures, filtrages, conversions
-                  et extractions temporelles afin de limiter les volumes importés dans R.
-          - ressource_id: optimisation_traitements
-            manifestations:
-              - id: man_inserm_optimisation
-                description: >-
-                  Conversion des données au format Parquet et partitionnement déterministe
-                  par patient pour optimiser les traitements et les extractions.
-          - ressource_id: reproductibilite
-            manifestations:
-              - id: man_inserm_pipeline_reproductibilite
-                description: >-
-                  Externalisation des règles d'extraction et des fenêtres temporelles dans
-                  des configurations YAML versionnées, associées à des scripts reproductibles.
-      - id: mob_inserm_pipeline_qualite
-        competence_id: qualite_donnees
-        ressources:
-          - ressource_id: harmonisation_donnees
-            manifestations:
-              - id: man_inserm_harmonisation
-                description: >-
-                  Construction de catalogues d'analytes et harmonisation des nomenclatures,
-                  unités, structures longitudinales et classes médicamenteuses.
-          - ressource_id: controle_qualite_donnees
-            manifestations:
-              - id: man_inserm_controle_qualite
-                description: >-
-                  Vérification des distributions, taux de valeurs manquantes et valeurs
-                  extrêmes, avec discussion clinique des anomalies et des règles de plausibilité.
-          - ressource_id: documentation_technique
-            manifestations:
-              - id: man_inserm_documentation
-                description: >-
-                  Production de dictionnaires documentant la provenance des variables, leurs
-                  unités, les transformations appliquées et leurs rôles analytiques.
-      - id: mob_inserm_pipeline_longitudinal
-        competence_id: donnees_longitudinales
-        ressources:
-          - ressource_id: structuration_temporelle
-            manifestations:
-              - id: man_inserm_temporalite
-                description: >-
-                  Reconstruction des événements cliniques et alignement des observations sur
-                  des origines temporelles communes, en conservant les horodatages et les
-                  intervalles irréguliers entre mesures.
-          - ressource_id: construction_cohortes
-            manifestations:
-              - id: man_inserm_cohortes
-                description: >-
-                  Application reproductible des critères d'éligibilité, d'exclusion, de
-                  censure et des fenêtres d'observation pour constituer les populations
-                  analytiques des différents projets.
+    - id: mob_inserm_dynamique_modelisation_dynamique
+      competence_id: modelisation_dynamique
+    - id: mob_inserm_dynamique_donnees_longitudinales
+      competence_id: donnees_longitudinales
+    - id: mob_inserm_dynamique_r
+      competence_id: r
+    - id: mob_inserm_dynamique_recherche_clinique
+      competence_id: recherche_clinique
   - id: inserm_inference
 
     titre: Analyse biostatistique du pronostic rénal en réanimation
@@ -157,32 +89,29 @@ experiences:
       competence_id: recherche_clinique
     - id: mob_inserm_inference_r
       competence_id: r
-  - id: inserm_methodologie
-    description_factuelle: Conception et documentation de décisions méthodologiques pour une recherche reproductible.
-    perimetre_ou_resultats: Propositions nouvelles concernant l’architecture analytique, la sélection des variables, la lisibilité, la robustesse et la réutilisation par l’équipe.
+  - id: inserm_pipeline
+    description_factuelle: >-
+      Conception et développement d'une chaîne de traitement reproductible pour
+      l'intégration, l'harmonisation et la structuration de données hospitalières
+      longitudinales en vue d'analyses de recherche clinique.
+    perimetre_ou_resultats: >-
+      Construction d'un entrepôt de données analytique à partir de 37 Go de
+      données cliniques, biologiques, administratives et médicamenteuses issues
+      du système d'information des HUG. Conversion et partitionnement des données
+      au format Parquet, traitement et extraction en SQL avec DuckDB, puis
+      exploitation des jeux analytiques sous R. Harmonisation des nomenclatures,
+      unités et structures de données, contrôles de qualité. Constitution des
+      cohortes selon les critères d'éligibilité et les fenêtres temporelles propres
+      à chaque protocole. Paramétrage des règles d'extraction dans des fichiers
+      YAML versionnés et documentation des variables utilisées, transformations et
+      traitements.
     mobilisations:
-    - id: mob_inserm_methodologie_initiative
-      competence_id: initiative
-    - id: mob_inserm_methodologie_autonomie
-      competence_id: autonomie
-    - id: mob_inserm_methodologie_methodologie_scientifique
-      competence_id: methodologie_scientifique
-    - id: mob_inserm_methodologie_documentation
-      competence_id: documentation
-    - id: mob_inserm_methodologie_reproductibilite
-      competence_id: reproductibilite
-  - id: inserm_dynamique
-    description_factuelle: Adaptation d’un modèle dynamique latent en temps continu pour les trajectoires de créatinine.
-    perimetre_ou_resultats: Travail de modélisation longitudinale utilisant des équations différentielles stochastiques, destiné à caractériser la récupération rénale; projet de publication potentiel.
-    mobilisations:
-    - id: mob_inserm_dynamique_modelisation_dynamique
-      competence_id: modelisation_dynamique
-    - id: mob_inserm_dynamique_donnees_longitudinales
+    - id: mob_inserm_pipeline_etl
+      competence_id: etl
+    - id: mob_inserm_pipeline_qualite
+      competence_id: qualite_donnees
+    - id: mob_inserm_pipeline_longitudinal
       competence_id: donnees_longitudinales
-    - id: mob_inserm_dynamique_r
-      competence_id: r
-    - id: mob_inserm_dynamique_recherche_clinique
-      competence_id: recherche_clinique
   points_a_confirmer:
   - Répartition exacte des réalisations dans les deux axes scientifiques.
   resume: Analyse de données cliniques longitudinales pour étudier le pronostic et la récupération rénale après insuffisance rénale aiguë en réanimation.

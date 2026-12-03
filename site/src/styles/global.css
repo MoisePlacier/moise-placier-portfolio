@@ -314,6 +314,7 @@ h2 { font: 400 clamp(2rem, 4vw, 3.6rem)/1 var(--serif); letter-spacing: -.045em;
 .manifestation span { color: var(--muted); font-size: .76rem; letter-spacing: .06em; font-weight: 700; text-transform: uppercase; }
 .detail-content { padding: 4.7rem 0; display: grid; grid-template-columns: 250px 1fr; gap: 4rem; }
 .gsk-detail-content { grid-template-columns: minmax(16rem, .8fr) minmax(0, 1.4fr); gap: clamp(2.5rem, 6vw, 7rem); }
+.inserm-detail-content { display: block; padding: 2rem 0 4.7rem; }
 .gsk-detail-content .detail-intro h2 { max-width: 13ch; font-size: clamp(2rem, 2.65vw, 3.35rem); line-height: 1.02; }
 .gsk-team-photo { width: min(100%, 25rem); margin: 2.4rem 0 0; }
 .gsk-team-photo img { display: block; width: 100%; height: auto; }
