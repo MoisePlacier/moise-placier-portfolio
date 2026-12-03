@@ -235,8 +235,8 @@ experiences:
     - id: mob_agriviva_haccp_formation
       competence_id: formation
   - id: agriviva_ensachage
-    description_factuelle: Mise en service et synchronisation d’une peseuse linéaire avec une ensacheuse verticale.
-    perimetre_ou_resultats: Développement des programmes par produit, lancement de la ligne et formation des opérateurs.
+    description_factuelle: Mise en service d’une ligne de conditionnement.
+    perimetre_ou_resultats: Synchronisation d’une peseuse linéaire et d’une ensacheuse verticale, développement de programmes de conditionnement propres à chaque produit et formation du personnel à la conduite de la ligne.
     mobilisations:
     - id: mob_agriviva_ensachage_mise_en_service
       competence_id: mise_en_service
