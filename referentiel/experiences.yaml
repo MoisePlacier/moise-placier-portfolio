@@ -135,18 +135,13 @@ experiences:
   contexte: Analyse et optimisation de procédés de fabrication vaccinale dans un environnement industriel réglementé.
   realisations:
   - id: gsk_hu
-    description_factuelle: Développement d’un algorithme Python de programmation linéaire pour sélectionner des lots d’antigènes bruts à combiner.
-    perimetre_ou_resultats: Prise en compte des contraintes de concentration et de volume; présentation à une commission de validation pour une éventuelle intégration ERP.
+    description_factuelle: Développement d'un algorithme d’optimisation sous contraintes en formulation.
+    perimetre_ou_resultats: Conception d’un algorithme de sélection des lots d’antigènes en vrac à combiner pour respecter les contraintes de volume et de concentration des vaccins finaux.
     mobilisations:
     - id: mob_gsk_hu_python
       competence_id: python
     - id: mob_gsk_hu_optimisation
       competence_id: optimisation
-      ressources:
-      - ressource_id: programmation_lineaire
-        manifestations:
-        - id: man_gsk_hu_programmation_lineaire
-          description: Formalisation des contraintes de concentration et de volume pour sélectionner des lots à combiner.
     - id: mob_gsk_hu_programmation_lineaire
       competence_id: programmation_lineaire
     - id: mob_gsk_hu_analyse_besoin
@@ -154,8 +149,8 @@ experiences:
     - id: mob_gsk_hu_aide_decision
       competence_id: aide_decision
   - id: gsk_nlp
-    description_factuelle: Analyse de descriptions textuelles des causes racines de déviations industrielles à l’aide du NLP et du clustering.
-    perimetre_ou_resultats: Extraction via ERP en collaboration avec les équipes de données; identification de récurrences par unité de production pour éclairer l’amélioration continue.
+    description_factuelle: Amélioration continue et analyse des déviations.
+    perimetre_ou_resultats: Développement d’un outil d’analyse de texte (NLP) et d’un tableau de bord Power BI pour repérer les causes récurrentes de déviations par unité de production et prioriser les actions correctives.
     mobilisations:
     - id: mob_gsk_nlp_nlp
       competence_id: nlp
@@ -178,8 +173,8 @@ experiences:
     - id: mob_gsk_microbio_amelioration_continue
       competence_id: amelioration_continue
   - id: gsk_chromato
-    description_factuelle: Développement d’un pipeline Python de traitement continu de données chromatographiques.
-    perimetre_ou_resultats: Extraction d’indicateurs et détection de dérives/anomalies des colonnes de purification; lien avec le programme de jumeau numérique.
+    description_factuelle: Jumeau numérique du procédé de purification des antigènes.
+    perimetre_ou_resultats: Optimisation du pipeline d’analyse des données chromatographiques pour extraire les indicateurs de suivi du procédé et détecter précocement les anomalies de purification.
     mobilisations:
     - id: mob_gsk_chromato_python
       competence_id: python
@@ -191,30 +186,6 @@ experiences:
       competence_id: monitoring_procedes
     - id: mob_gsk_chromato_data_pipelines
       competence_id: data_pipelines
-  - id: gsk_stats
-    description_factuelle: Réalisation d’analyses statistiques pour les équipes métiers.
-    perimetre_ou_resultats: Recueil des besoins, accès aux données, tests, intervalles de confiance, régression et restitution d’analyses.
-    mobilisations:
-    - id: mob_gsk_stats_r
-      competence_id: r
-    - id: mob_gsk_stats_regression
-      competence_id: regression
-    - id: mob_gsk_stats_statistiques
-      competence_id: statistiques
-    - id: mob_gsk_stats_analyse_besoin
-      competence_id: analyse_besoin
-    - id: mob_gsk_stats_communication
-      competence_id: communication
-  - id: gsk_communication
-    description_factuelle: Présentation et diffusion de résultats analytiques auprès des équipes internes.
-    perimetre_ou_resultats: Réunions métier, présentations techniques et newsletter mensuelle.
-    mobilisations:
-    - id: mob_gsk_communication_communication
-      competence_id: communication
-    - id: mob_gsk_communication_vulgarisation
-      competence_id: vulgarisation
-    - id: mob_gsk_communication_collaboration
-      competence_id: collaboration
   points_a_confirmer:
   - Pipeline de chromatographie effectivement intégré en production ou seulement destiné au jumeau numérique.
   - Algorithme de programmation linéaire effectivement déployé dans l’ERP ou uniquement présenté en commission.
