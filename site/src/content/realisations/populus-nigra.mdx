@@ -16,64 +16,117 @@ featured: true
 
 import MetricGrid from "../../components/realisations/MetricGrid.astro";
 import EditorialCallout from "../../components/realisations/EditorialCallout.astro";
+import { withBase } from "../../lib/paths";
 
-<section class="editorial-section">
-  <div class="editorial-section-heading">
-    <span class="eyebrow">01 · Problématique</span>
-    <h2>Le paradoxe de la sélection aléatoire de variables.</h2>
-  </div>
-  <div class="editorial-copy">
-    <p>Le point de départ de l’étude est contre-intuitif : pour certains traits, un sous-ensemble aléatoire de <em>n</em> SNPs offre des performances de prédiction comparables à celles d’une sélection GWAS de même taille. Les résultats plafonnent alors que la sélection ciblée est censée concentrer le signal biologique utile.</p>
-    <h3>Observations</h3>
-    <ul>
-      <li>Performances de prédiction identiques, pour certains traits, entre une sélection aléatoire de <em>n</em> SNPs et une sélection GWAS.</li>
-      <li>Plafonnement des résultats malgré le filtrage des marqueurs génétiques.</li>
-    </ul>
-    <EditorialCallout>Objectif : affiner la sélection des marqueurs génétiques afin de maximiser l’efficacité de la régression Ridge pour la prédiction de phénotypes complexes.</EditorialCallout>
-  </div>
-</section>
+<div class="scientific-article">
+  <section class="editorial-section">
+    <div class="editorial-section-heading">
+      <span class="eyebrow">Résumé</span>
+      <h2>Le paradoxe de la sélection aléatoire de variables.</h2>
+    </div>
+    <div class="editorial-copy">
+      <p>Cette étude examine un résultat contre-intuitif en prédiction génomique : pour certains phénotypes, un sous-ensemble aléatoire de <em>n</em> SNPs offre des performances comparables à celles d’une sélection GWAS de même taille. Les performances plafonnent alors que la sélection ciblée est censée concentrer le signal biologique utile.</p>
+      <h3>Observations</h3>
+      <ul>
+        <li>Pour certains traits, les performances de prédiction sont comparables entre une sélection aléatoire de <em>n</em> SNPs et une sélection GWAS.</li>
+        <li>L’augmentation du nombre de marqueurs ne garantit pas une amélioration des résultats et peut dégrader le rapport signal sur bruit.</li>
+      </ul>
+      <EditorialCallout>Objectif : affiner la sélection des marqueurs génétiques afin de maximiser l’efficacité de la régression Ridge pour la prédiction de phénotypes complexes.</EditorialCallout>
+      <div class="scientific-report-link">
+        <div>
+          <span class="eyebrow">Document complet</span>
+          <p>Le rapport de 28 pages détaille les modèles, les validations, les figures et les résultats complets.</p>
+        </div>
+        <a class="button button-dark" href={withBase("/realisations/populus-nigra/rapport.pdf")} target="_blank" rel="noreferrer">Lire le rapport (PDF)</a>
+      </div>
+    </div>
+  </section>
 
-<section class="editorial-section">
-  <div class="editorial-section-heading">
-    <span class="eyebrow">02 · Contexte scientifique</span>
-    <h2>Comprendre l’adaptation du peuplier noir aux changements environnementaux.</h2>
-  </div>
-  <div class="editorial-copy">
-    <p>Le travail a été réalisé en partenariat avec l’unité BioForA — Biologie intégrée pour la valorisation de la diversité des arbres et de la forêt — du centre INRAE Val de Loire. Il s’inscrit dans la continuité des travaux de thèse d’Alexandre Duplan, sous l’encadrement de Harold Duruflé et Leopoldo Sanchez‑Rodriguez.</p>
-    <p>Le projet porte sur les mécanismes d’adaptation de <em>Populus nigra</em> face aux changements environnementaux. Il mobilise les données issues des projets ANR SYBIOPOP et EPITREE pour construire des modèles capables de prédire des traits complexes de croissance, de phénologie, de résistance aux maladies ou de biochimie à partir des données génomiques.</p>
-  </div>
-</section>
+  <section class="editorial-section">
+    <div class="editorial-section-heading">
+      <span class="eyebrow">01 · Introduction</span>
+      <h2>Prédire des traits complexes chez le peuplier noir.</h2>
+    </div>
+    <div class="editorial-copy">
+      <p>Le travail a été réalisé en partenariat avec l’unité BioForA — Biologie intégrée pour la valorisation de la diversité des arbres et de la forêt — du centre INRAE Val de Loire. Il s’inscrit dans la continuité de la thèse d’Alexandre Duplan, sous l’encadrement de Harold Duruflé et Leopoldo Sanchez‑Rodriguez.</p>
+      <p>L’enjeu scientifique est de comprendre les mécanismes d’adaptation de <em>Populus nigra</em> aux changements environnementaux. Les projets ANR SYBIOPOP et EPITREE fournissent des données multi‑omiques — génomique, épigénomique et transcriptomique — ainsi que des phénotypes liés à la croissance, à la phénologie, à la résistance aux maladies et à la biochimie du bois.</p>
+      <p>L’étude se concentre ici sur la sélection de marqueurs génomiques pour améliorer la prédiction de ces traits tout en conservant une lecture biologiquement interprétable des signaux identifiés.</p>
+    </div>
+  </section>
 
-<section class="editorial-section">
-  <div class="editorial-section-heading">
-    <span class="eyebrow">03 · Les données</span>
-    <h2>Une génomique haute dimension face à des phénotypes variés.</h2>
-  </div>
-  <div class="editorial-copy">
-    <p>Le jeu de référence réunit 199 individus de peupliers noirs. La matrice génomique comprend environ 217&nbsp;000 SNPs codants, encodés par dosage allélique. Les variables cibles regroupent notamment la hauteur, la circonférence, la tolérance à la rouille, la date de débourrement, l’angle des branches et plusieurs composantes biochimiques du bois.</p>
-    <MetricGrid items={[{ value: "199", label: "individus de Populus nigra" }, { value: "≈ 217 k", label: "SNPs codants analysés" }, { value: "31 754", label: "SNPs retenus par le filtre MLMM initial" }, { value: "3", label: "familles de sélection comparées : MLM, FarmCPU et Random Forest" }]} />
-    <p>Le rapport entre le faible nombre d’individus et le très grand nombre de marqueurs impose un travail rigoureux de réduction de dimension, de validation et d’interprétation des résultats.</p>
-  </div>
-</section>
+  <section class="editorial-section">
+    <div class="editorial-section-heading">
+      <span class="eyebrow">02 · Données</span>
+      <h2>Un problème de très haute dimension.</h2>
+    </div>
+    <div class="editorial-copy">
+      <p>Le jeu de référence réunit 199 individus de peupliers noirs. La matrice génomique comprend environ 217&nbsp;000 SNPs codants, encodés par dosage allélique. Les variables cibles regroupent notamment la hauteur, la circonférence, la tolérance à la rouille, la date de débourrement, l’angle des branches et plusieurs composantes biochimiques du bois.</p>
+      <MetricGrid items={[{ value: "199", label: "individus de Populus nigra" }, { value: "≈ 217 k", label: "SNPs codants analysés" }, { value: "31 754", label: "SNPs retenus par le filtre MLMM initial" }, { value: "3", label: "familles de sélection comparées : MLM, FarmCPU et Random Forest" }]} />
+      <p>Le déséquilibre entre le faible nombre d’individus et le très grand nombre de marqueurs impose une réduction de dimension prudente : sélectionner trop peu de variables peut faire disparaître un signal réel ; en conserver trop peut noyer le signal dans la redondance et favoriser le sur‑apprentissage.</p>
+    </div>
+  </section>
 
-<section class="editorial-section">
-  <div class="editorial-section-heading">
-    <span class="eyebrow">04 · Héritage méthodologique</span>
-    <h2>Réduire la dimension sans diluer ni éliminer le signal biologique.</h2>
-  </div>
-  <div class="editorial-copy">
-    <p>Les travaux antérieurs reposaient sur une intégration précoce des couches multi‑omiques : génomique, épigénomique et transcriptomique étaient concaténées puis traitées par régression Ridge ou Random Forest. Cette approche unifie les sources d’information, mais augmente fortement la dimension du jeu de données et surreprésente les couches les plus denses.</p>
-    <p>Un filtre MLMM, approche GWAS multi‑locus, avait été développé pour ne conserver que les marqueurs associés de manière significative aux variables étudiées. Le filtrage avait réduit le jeu génomique à 31&nbsp;754 SNPs, avec un effet inégal selon les traits : suppression de bruit dans certains cas, mais perte possible de variables réellement explicatives dans d’autres.</p>
-  </div>
-</section>
+  <section class="editorial-section">
+    <div class="editorial-section-heading">
+      <span class="eyebrow">03 · Cadre de modélisation</span>
+      <h2>Distinguer structure, parenté et signal spécifique au trait.</h2>
+    </div>
+    <div class="editorial-copy">
+      <p>Le phénotype est modélisé comme la combinaison de trois composantes : la structure de population <em>P</em>, qui traduit les différences génétiques globales entre bassins versants ; la parenté <em>K</em>, qui représente la ressemblance entre individus apparentés ; et le signal <em>S</em>, associé aux régions fonctionnelles réellement liées au phénotype.</p>
+      <div class="scientific-equation">Y = P + K + S</div>
+      <p>L’hypothèse de travail consiste à isoler au mieux <em>S</em>, afin de quantifier la part de variabilité expliquée par le génome au-delà des effets confondants de population et de parenté. Cette séparation est délicate : un signal biologique causal peut lui-même être fortement structuré selon les populations.</p>
+    </div>
+  </section>
 
-<section class="editorial-section">
-  <div class="editorial-section-heading">
-    <span class="eyebrow">05 · Objectif de l’étude</span>
-    <h2>Comparer plusieurs voies pour mieux sélectionner les marqueurs.</h2>
-  </div>
-  <div class="editorial-copy">
-    <p>L’étude évalue d’abord deux approches de sélection linéaires, les modèles MLM et FarmCPU. Elle propose ensuite une voie complémentaire fondée sur les scores d’importance de variables produits par Random Forest.</p>
-    <p>L’ambition est d’identifier des sous‑ensembles de marqueurs plus informatifs pour chaque trait, afin d’améliorer la précision de la régression Ridge tout en conservant un cadre d’analyse interprétable et reproductible.</p>
-  </div>
-</section>
+  <section class="editorial-section">
+    <div class="editorial-section-heading">
+      <span class="eyebrow">04 · Sélection des variables</span>
+      <h2>Trois stratégies pour classer les SNPs.</h2>
+    </div>
+    <div class="editorial-copy">
+      <h3>Modèle linéaire mixte (MLM)</h3>
+      <p>Le MLM corrige simultanément la structure de population et la parenté avant de tester l’association de chaque SNP avec le phénotype. Les trois premières composantes principales de la matrice SNP représentent les effets fixes de population ; la matrice de parenté, construite à partir de l’ensemble des SNPs, intervient comme effet aléatoire.</p>
+      <div class="scientific-equation">y = Pβ + Sᵢαᵢ + u + ε</div>
+      <h3>FarmCPU</h3>
+      <p>FarmCPU alterne un modèle à effets fixes et un modèle à effets aléatoires. Des pseudo‑QTN sont introduits comme cofacteurs afin d’éviter que des marqueurs fortement colinéaires capturent plusieurs fois la même information. L’ambition est d’isoler un ensemble parcimonieux de SNPs informatifs pour chaque trait.</p>
+      <h3>Random Forest sur phénotype corrigé</h3>
+      <p>La procédure Random Forest classe les SNPs selon leur importance conditionnelle. Comme les effets de population et de parenté sont difficiles à inclure directement dans une forêt, elle est appliquée aux résidus d’un modèle mixte Q+K. Le protocole échantillonne itérativement 5&nbsp;000 SNPs, ajuste des forêts profondes de 2&nbsp;000 arbres et répète une validation croisée à cinq plis pour stabiliser les scores d’importance corrigés.</p>
+      <p>Cette voie vise à détecter d’éventuelles interactions gène × gène non capturées par les modèles linéaires, tout en comparant un signal potentiellement complémentaire à celui des GWAS.</p>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="editorial-section-heading">
+      <span class="eyebrow">05 · Évaluation</span>
+      <h2>Évaluer la prédiction et la divergence des signaux.</h2>
+    </div>
+    <div class="editorial-copy">
+      <p>Pour chaque procédure, les <em>K</em> marqueurs les mieux classés définissent une matrice génomique restreinte. Une régression Ridge est ensuite évaluée par validation croisée imbriquée : la pénalisation est optimisée dans une validation interne à cinq plis, puis la performance est estimée sur des plis externes répétés.</p>
+      <p>Les mêmes sous‑ensembles sont également évalués par Random Forest de régression. Un phénotype aléatoire, tiré selon une loi normale centrée réduite, joue le rôle de contrôle négatif : il permet de vérifier que les procédures ne transforment pas un bruit sans structure en signal prédictif artificiel.</p>
+      <p>Enfin, le recouvrement des top SNPs et une distance de Wasserstein — Earth Mover’s Distance — fondée sur le déséquilibre de liaison comparent la structure des signaux retenus par MLM, FarmCPU et Random Forest. Deux sélections peuvent être disjointes en position tout en pointant vers la même région fonctionnelle si leurs marqueurs sont fortement corrélés.</p>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="editorial-section-heading">
+      <span class="eyebrow">06 · Résultats et interprétation</span>
+      <h2>Les performances dépendent de l’architecture génétique du trait.</h2>
+    </div>
+    <div class="editorial-copy">
+      <p>Pour le phénotype nul, les sélections aléatoires ne présentent pas de pouvoir prédictif, comme attendu. Pour l’angle d’insertion des branches, le signal est au contraire spécifique au trait : FarmCPU atteint un R² comparable avec 50 SNPs à celui obtenu par MLM avec 5&nbsp;000 SNPs. Ce résultat suggère qu’un petit nombre de marqueurs peu colinéaires peut suffire lorsque le signal est concentré.</p>
+      <p>Le cas de la circonférence en 2009 est plus ambigu. Des sélections aléatoires atteignent des R² élevés, de l’ordre de 0,4, car elles capturent efficacement la structure de population et la parenté, qui constituent alors un proxy prédictif du phénotype. La correction de P et K réduit ce biais, mais peut simultanément éliminer des variants réellement impliqués dans l’adaptation locale.</p>
+      <p>La procédure Random Forest produit ici des performances Ridge inférieures à celles du MLM. Son échantillonnage par blocs de 5&nbsp;000 SNPs limite la prise en compte des corrélations de déséquilibre de liaison ; FarmCPU, en introduisant des pseudo‑QTN comme cofacteurs, semble mieux contrôler cette redondance dans les cas favorables.</p>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="editorial-section-heading">
+      <span class="eyebrow">Conclusion</span>
+      <h2>Prédire n’est pas encore expliquer.</h2>
+    </div>
+    <div class="editorial-copy">
+      <p>FarmCPU se montre particulièrement efficace lorsque l’architecture génétique paraît parcimonieuse, avec des loci à effets marqués et faiblement colinéaires à la structure de population. Pour des traits complexes ou adaptatifs, la correction conjointe de la structure et de la parenté peut masquer une partie du signal biologiquement pertinent.</p>
+      <p>La suite logique consiste à confronter les loci identifiés à des annotations fonctionnelles et à des analyses de biologie computationnelle. Cette étape est nécessaire pour distinguer un variant causal d’un simple proxy de structure de population, et pour passer d’un signal statistique à une interprétation biologique robuste.</p>
+    </div>
+  </section>
+</div>

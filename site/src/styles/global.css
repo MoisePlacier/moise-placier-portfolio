@@ -378,6 +378,18 @@ h2 { font: 400 clamp(2rem, 4vw, 3.6rem)/1 var(--serif); letter-spacing: -.045em;
 .editorial-copy h3 { margin: 1.7rem 0 .7rem; color: var(--ink); font: 400 1.55rem/1.1 var(--serif); letter-spacing: -.025em; }
 .editorial-copy ul { display: grid; gap: .55rem; margin: 1rem 0; padding-left: 1.25rem; }
 .editorial-copy li::marker { color: var(--accent-strong); }
+.scientific-article { width: min(100%, 54rem); margin: 0 auto; }
+.scientific-article .editorial-section { display: block; padding: 3.3rem 0; }
+.scientific-article .editorial-section-heading { margin-bottom: 1.5rem; }
+.scientific-article .editorial-section-heading h2 { max-width: 18ch; }
+.scientific-article .editorial-copy { max-width: none; font-size: 1.03rem; line-height: 1.72; }
+.scientific-article .editorial-copy h3 { margin-top: 2.25rem; font-size: 1.75rem; }
+.scientific-article .editorial-metric-grid { margin: 2rem 0; }
+.scientific-article .editorial-callout { margin: 2rem 0; }
+.scientific-equation { margin: 1.6rem 0; padding: 1rem 1.25rem; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: 400 1.35rem/1.3 var(--serif); text-align: center; }
+.scientific-report-link { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin: 2.2rem 0; padding: 1.4rem 1.5rem; background: var(--sage); }
+.scientific-report-link p { margin: .35rem 0 0; color: var(--ink-soft); font-size: .9rem; line-height: 1.45; }
+.scientific-report-link .eyebrow { margin: 0; }
 .editorial-metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 1.7rem 0; background: var(--line); border: 1px solid var(--line); }
 .editorial-metric { min-height: 130px; padding: 1rem; background: var(--cream); }
 .editorial-metric strong { display: block; font: 400 clamp(1.65rem, 3vw, 2.5rem)/1 var(--serif); }
@@ -523,6 +535,7 @@ h2 { font: 400 clamp(2rem, 4vw, 3.6rem)/1 var(--serif); letter-spacing: -.045em;
   .home-contact { align-items: flex-start; flex-direction: column; padding: 2.2rem 0 3.5rem; }
   .editorial-section { grid-template-columns: 1fr; gap: 1.3rem; padding: 2.4rem 0; }
   .editorial-metric-grid { grid-template-columns: repeat(2, 1fr); }
+  .scientific-report-link { align-items: flex-start; flex-direction: column; }
   .legal-directory, .legal-copy { grid-template-columns: 1fr; gap: 2.8rem; }
   .legal-directory { padding-bottom: 3rem; }
   .legal-details div { grid-template-columns: 1fr; gap: .2rem; }
