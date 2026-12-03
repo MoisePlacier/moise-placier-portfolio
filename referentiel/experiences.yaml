@@ -210,7 +210,7 @@ experiences:
   realisations:
   - id: agriviva_atelier
     description_factuelle: Déploiement opérationnel sur site d’un atelier de cuisson-refroidissement de légumineuses.
-    perimetre_ou_resultats: Définition des barèmes de cuisson et ratios d’eau pour pois chiches, lentilles et haricots; réception et démarrage des équipements, planification des premiers lots. L’atelier de cuisson a généré 200 k€ de chiffre d’affaires au cours de l’année scolaire 2025/2026.
+    perimetre_ou_resultats: Définition des barèmes de cuisson et ratios d’eau pour pois chiches, lentilles et haricots; réception et démarrage des équipements, planification des premiers lots. Intégration de l’atelier au dispositif de sécurité sanitaire par l’application de la méthode HACCP, la mise à jour du plan de maîtrise sanitaire, la validation des durées de conservation, la rédaction de modes opératoires et la formation. L’atelier de cuisson a généré 200 k€ de chiffre d’affaires au cours de l’année scolaire 2025/2026.
     mobilisations:
     - id: mob_agriviva_atelier_gestion_projet
       competence_id: gestion_projet
@@ -222,17 +222,13 @@ experiences:
       competence_id: r_and_d
     - id: mob_agriviva_atelier_production
       competence_id: production
-  - id: agriviva_haccp
-    description_factuelle: Intégration du nouvel atelier dans le dispositif de sécurité sanitaire.
-    perimetre_ou_resultats: Application de la méthode HACCP, mise à jour du plan de maîtrise sanitaire, validation de durées de conservation, modes opératoires et formation.
-    mobilisations:
-    - id: mob_agriviva_haccp_haccp
+    - id: mob_agriviva_atelier_haccp
       competence_id: haccp
-    - id: mob_agriviva_haccp_qualite
+    - id: mob_agriviva_atelier_qualite
       competence_id: qualite
-    - id: mob_agriviva_haccp_documentation
+    - id: mob_agriviva_atelier_documentation
       competence_id: documentation
-    - id: mob_agriviva_haccp_formation
+    - id: mob_agriviva_atelier_formation
       competence_id: formation
   - id: agriviva_ensachage
     description_factuelle: Mise en service d’une ligne de conditionnement.
