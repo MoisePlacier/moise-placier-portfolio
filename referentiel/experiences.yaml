@@ -310,6 +310,18 @@ experiences:
   - industrie
   contexte: Distillation de plantes aromatiques et médicinales en huiles essentielles.
   realisations:
+  - id: normandie_production
+    description_factuelle: Pilotage de l’unité de distillation.
+    perimetre_ou_resultats: Conduite en autonomie d’une unité industrielle de distillation d’huiles essentielles traitant 100 tonnes de matière végétale par jour.
+    mobilisations:
+    - id: mob_normandie_production_production
+      competence_id: production
+    - id: mob_normandie_production_exploitation
+      competence_id: exploitation
+    - id: mob_normandie_production_resolution_problemes
+      competence_id: resolution_problemes
+    - id: mob_normandie_production_autonomie
+      competence_id: autonomie
   - id: normandie_optimisation
     description_factuelle: Modélisation des cinétiques d’extraction.
     perimetre_ou_resultats: Développement d’un modèle bayésien semi-mécanistique des cinétiques d’extraction, afin de prédire le point d’arrêt économique de la distillation et d’en réduire la durée de 5 à 15 %.
@@ -322,18 +334,18 @@ experiences:
       competence_id: data_pipelines
     - id: mob_normandie_optimisation_ingenierie_procedes
       competence_id: ingenierie_procedes
-  - id: normandie_production
-    description_factuelle: Conduite opérationnelle et suivi d’une unité industrielle de distillation.
-    perimetre_ou_resultats: Gestion du fonctionnement et des incidents, dans une unité pouvant traiter jusqu’à 100 tonnes de matière végétale par jour.
+  - id: normandie_microdistillation
+    description_factuelle: Conception d’un banc de micro-distillation pour les essais de R&D.
+    perimetre_ou_resultats: Étude à petite échelle de l’effet du préfanage, du broyage et d’autres paramètres sur les rendements.
     mobilisations:
-    - id: mob_normandie_production_production
-      competence_id: production
-    - id: mob_normandie_production_exploitation
-      competence_id: exploitation
-    - id: mob_normandie_production_resolution_problemes
-      competence_id: resolution_problemes
-    - id: mob_normandie_production_autonomie
-      competence_id: autonomie
+    - id: mob_normandie_microdistillation_r_and_d
+      competence_id: r_and_d
+    - id: mob_normandie_microdistillation_experimentation
+      competence_id: experimentation
+    - id: mob_normandie_microdistillation_ingenierie_procedes
+      competence_id: ingenierie_procedes
+    - id: mob_normandie_microdistillation_agronomie
+      competence_id: agronomie
   - id: normandie_database
     description_factuelle: Proposition et construction d’une base de suivi des paramètres de production sous Access.
     perimetre_ou_resultats: Formulaire de saisie centralisant variétés, parcelles, récoltes, stockage, durée de distillation et masses traitées.
@@ -348,18 +360,6 @@ experiences:
       competence_id: initiative
     - id: mob_normandie_database_analyse_besoin
       competence_id: analyse_besoin
-  - id: normandie_microdistillation
-    description_factuelle: Conception d’un banc de micro-distillation pour les essais de R&D.
-    perimetre_ou_resultats: Étude à petite échelle de l’effet du préfanage, du broyage et d’autres paramètres sur les rendements.
-    mobilisations:
-    - id: mob_normandie_microdistillation_r_and_d
-      competence_id: r_and_d
-    - id: mob_normandie_microdistillation_experimentation
-      competence_id: experimentation
-    - id: mob_normandie_microdistillation_ingenierie_procedes
-      competence_id: ingenierie_procedes
-    - id: mob_normandie_microdistillation_agronomie
-      competence_id: agronomie
   points_a_confirmer:
   - Dates des CDD, statut exact de responsable et dimension éventuelle du management.
   - Résultats expérimentaux quantifiés du banc de micro-distillation.
