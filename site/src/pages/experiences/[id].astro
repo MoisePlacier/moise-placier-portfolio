@@ -15,7 +15,9 @@ const { experience } = Astro.props as { experience: CatalogueObject };
 const proofs = publicProofs(experience.id);
 const isGskExperience = experience.id === "exp_gsk_2024";
 const isInsermExperience = experience.id === "exp_inserm_hug_2026";
+const isAgrivivaExperience = experience.id === "exp_agriviva_2024_2025";
 const isNormandieExperience = experience.id === "exp_normandie_arome_2019_2025";
+const usesFullWidthAchievements = isInsermExperience || isAgrivivaExperience;
 const returnHref = `/experiences/#experience-${experience.id}`;
 ---
 
@@ -72,8 +74,8 @@ const returnHref = `/experiences/#experience-${experience.id}`;
     </section>
   )}
 
-  <section class:list={["shell", "detail-content", isGskExperience && "gsk-detail-content", isInsermExperience && "inserm-detail-content"]}>
-    {!isInsermExperience && (
+  <section class:list={["shell", "detail-content", isGskExperience && "gsk-detail-content", usesFullWidthAchievements && "full-width-detail-content"]}>
+    {!usesFullWidthAchievements && (
       <div class="detail-intro">
         <span class="eyebrow">Réalisations</span>
         <h2>{isGskExperience ? "Développement d’outils d’analyse, d’optimisation et d’aide à la décision pour les procédés de fabrication d’antigènes." : "Ce qui a été mené."}</h2>

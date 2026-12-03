@@ -214,11 +214,6 @@ experiences:
     mobilisations:
     - id: mob_agriviva_atelier_gestion_projet
       competence_id: gestion_projet
-      ressources:
-      - ressource_id: industrialisation
-        manifestations:
-        - id: man_agriviva_atelier_industrialisation
-          description: Définition des paramètres de cuisson et démarrage des équipements de l’atelier.
     - id: mob_agriviva_atelier_ingenierie_procedes
       competence_id: ingenierie_procedes
     - id: mob_agriviva_atelier_industrialisation
@@ -275,6 +270,14 @@ experiences:
       competence_id: encadrement
     - id: mob_agriviva_kpi_analyse_donnees
       competence_id: analyse_donnees
+  - id: agriviva_production_interim
+    description_factuelle: Responsable de production par intérim.
+    perimetre_ou_resultats: Encadrement de 10 à 15 opérateurs et supervision d’une production de 5 à 15 tonnes de produits finis par jour.
+    mobilisations:
+    - id: mob_agriviva_production_interim_encadrement
+      competence_id: encadrement
+    - id: mob_agriviva_production_interim_production
+      competence_id: production
   points_a_confirmer:
   - 'Fin exacte du stage : janvier ou février 2025 selon documents.'
   - 'Validation des DLC : protocole, organisme de validation, durées précises ?'
