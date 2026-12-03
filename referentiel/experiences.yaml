@@ -134,6 +134,20 @@ experiences:
   - data
   contexte: Analyse et optimisation de procédés de fabrication vaccinale dans un environnement industriel réglementé.
   realisations:
+  - id: gsk_chromato
+    description_factuelle: Jumeau numérique du procédé de purification des antigènes.
+    perimetre_ou_resultats: Optimisation du pipeline d’analyse des données chromatographiques pour extraire les indicateurs de suivi du procédé et détecter précocement les anomalies de purification.
+    mobilisations:
+    - id: mob_gsk_chromato_python
+      competence_id: python
+    - id: mob_gsk_chromato_automatisation
+      competence_id: automatisation
+    - id: mob_gsk_chromato_series_temporelles
+      competence_id: series_temporelles
+    - id: mob_gsk_chromato_monitoring_procedes
+      competence_id: monitoring_procedes
+    - id: mob_gsk_chromato_data_pipelines
+      competence_id: data_pipelines
   - id: gsk_hu
     description_factuelle: Développement d'un algorithme d’optimisation sous contraintes en formulation.
     perimetre_ou_resultats: Conception d’un algorithme de sélection des lots d’antigènes en vrac à combiner pour respecter les contraintes de volume et de concentration des vaccins finaux.
@@ -172,20 +186,6 @@ experiences:
       competence_id: qualite
     - id: mob_gsk_microbio_amelioration_continue
       competence_id: amelioration_continue
-  - id: gsk_chromato
-    description_factuelle: Jumeau numérique du procédé de purification des antigènes.
-    perimetre_ou_resultats: Optimisation du pipeline d’analyse des données chromatographiques pour extraire les indicateurs de suivi du procédé et détecter précocement les anomalies de purification.
-    mobilisations:
-    - id: mob_gsk_chromato_python
-      competence_id: python
-    - id: mob_gsk_chromato_automatisation
-      competence_id: automatisation
-    - id: mob_gsk_chromato_series_temporelles
-      competence_id: series_temporelles
-    - id: mob_gsk_chromato_monitoring_procedes
-      competence_id: monitoring_procedes
-    - id: mob_gsk_chromato_data_pipelines
-      competence_id: data_pipelines
   points_a_confirmer:
   - Pipeline de chromatographie effectivement intégré en production ou seulement destiné au jumeau numérique.
   - Algorithme de programmation linéaire effectivement déployé dans l’ERP ou uniquement présenté en commission.
