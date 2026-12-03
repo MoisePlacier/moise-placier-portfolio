@@ -267,7 +267,7 @@ h2 { font: 400 clamp(2rem, 4vw, 3.6rem)/1 var(--serif); letter-spacing: -.045em;
 .normandie-hero-role { margin: 0; color: var(--ink); font: 400 clamp(2.35rem, 4vw, 4.7rem)/.98 var(--serif); letter-spacing: -.04em; }
 .normandie-hero-meta { margin: .95rem 0 0; color: var(--ink); font: 400 clamp(1.5rem, 2.15vw, 2.45rem)/1.05 var(--serif); letter-spacing: -.025em; }
 .normandie-hero-meta span { display: block; }
-.experience-logos--normandie-hero { position: absolute; z-index: 2; left: clamp(1.5rem, 3vw, 3.5rem); bottom: calc(.35rem + 4.4rem); margin: 0; }
+.experience-logos--normandie-hero { position: relative; z-index: 2; width: max-content; margin: 2rem 0 0 clamp(1rem, 1.8vw, 2rem); }
 .experience-logos--normandie-hero .experience-logo--normandie { --logo-height: 108px; }
 .content-visual--normandie-hero { position: absolute; z-index: 1; right: clamp(-1rem, 1vw, 1.5rem); bottom: 2rem; width: min(74%, 70rem); margin: 0; background: transparent; pointer-events: none; }
 .content-visual--normandie-hero img { display: block; width: 100%; height: auto; object-fit: contain; }
@@ -299,7 +299,6 @@ h2 { font: 400 clamp(2rem, 4vw, 3.6rem)/1 var(--serif); letter-spacing: -.045em;
   .normandie-hero-composition { min-height: 50rem; }
   .normandie-hero-composition h1 { max-width: 13ch; }
   .normandie-hero-details { width: min(48%, 31rem); }
-  .experience-logos--normandie-hero { position: relative; left: auto; bottom: auto; z-index: 2; width: max-content; margin: 2rem 0 0 clamp(1rem, 1.8vw, 2rem); }
   .inserm-hero-composition { min-height: 50rem; }
   .inserm-hero-composition h1 { max-width: 13ch; }
   .inserm-hero-details { width: min(48%, 31rem); }
