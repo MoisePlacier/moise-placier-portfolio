@@ -375,6 +375,9 @@ h2 { font: 400 clamp(2rem, 4vw, 3.6rem)/1 var(--serif); letter-spacing: -.045em;
 .editorial-copy { max-width: 65ch; color: var(--ink-muted); }
 .editorial-copy > :last-child { margin-bottom: 0; }
 .editorial-copy p + p { margin-top: 1.15rem; }
+.editorial-copy h3 { margin: 1.7rem 0 .7rem; color: var(--ink); font: 400 1.55rem/1.1 var(--serif); letter-spacing: -.025em; }
+.editorial-copy ul { display: grid; gap: .55rem; margin: 1rem 0; padding-left: 1.25rem; }
+.editorial-copy li::marker { color: var(--accent-strong); }
 .editorial-metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 1.7rem 0; background: var(--line); border: 1px solid var(--line); }
 .editorial-metric { min-height: 130px; padding: 1rem; background: var(--cream); }
 .editorial-metric strong { display: block; font: 400 clamp(1.65rem, 3vw, 2.5rem)/1 var(--serif); }

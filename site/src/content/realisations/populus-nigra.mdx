@@ -1,0 +1,79 @@
+---
+title: Prédiction de phénotypes chez Populus nigra par différentes approches de sélection de variables génomiques
+description: Étudier le paradoxe d’une sélection aléatoire de SNPs aussi performante qu’une sélection GWAS, afin d’affiner la prédiction de phénotypes par régression Ridge.
+date: "2026"
+category: Étude de cas · génomique quantitative & sélection de variables
+cover: /visuals/project-populus-genomics.webp
+coverAlt: Tableau de bord d’analyses génomiques et phénotypiques sur le peuplier noir
+tags:
+  - Génomique
+  - Sélection de variables
+  - Régression Ridge
+  - GWAS
+  - Random Forest
+featured: true
+---
+
+import MetricGrid from "../../components/realisations/MetricGrid.astro";
+import EditorialCallout from "../../components/realisations/EditorialCallout.astro";
+
+<section class="editorial-section">
+  <div class="editorial-section-heading">
+    <span class="eyebrow">01 · Problématique</span>
+    <h2>Le paradoxe de la sélection aléatoire de variables.</h2>
+  </div>
+  <div class="editorial-copy">
+    <p>Le point de départ de l’étude est contre-intuitif : pour certains traits, un sous-ensemble aléatoire de <em>n</em> SNPs offre des performances de prédiction comparables à celles d’une sélection GWAS de même taille. Les résultats plafonnent alors que la sélection ciblée est censée concentrer le signal biologique utile.</p>
+    <h3>Observations</h3>
+    <ul>
+      <li>Performances de prédiction identiques, pour certains traits, entre une sélection aléatoire de <em>n</em> SNPs et une sélection GWAS.</li>
+      <li>Plafonnement des résultats malgré le filtrage des marqueurs génétiques.</li>
+    </ul>
+    <EditorialCallout>Objectif : affiner la sélection des marqueurs génétiques afin de maximiser l’efficacité de la régression Ridge pour la prédiction de phénotypes complexes.</EditorialCallout>
+  </div>
+</section>
+
+<section class="editorial-section">
+  <div class="editorial-section-heading">
+    <span class="eyebrow">02 · Contexte scientifique</span>
+    <h2>Comprendre l’adaptation du peuplier noir aux changements environnementaux.</h2>
+  </div>
+  <div class="editorial-copy">
+    <p>Le travail a été réalisé en partenariat avec l’unité BioForA — Biologie intégrée pour la valorisation de la diversité des arbres et de la forêt — du centre INRAE Val de Loire. Il s’inscrit dans la continuité des travaux de thèse d’Alexandre Duplan, sous l’encadrement de Harold Duruflé et Leopoldo Sanchez‑Rodriguez.</p>
+    <p>Le projet porte sur les mécanismes d’adaptation de <em>Populus nigra</em> face aux changements environnementaux. Il mobilise les données issues des projets ANR SYBIOPOP et EPITREE pour construire des modèles capables de prédire des traits complexes de croissance, de phénologie, de résistance aux maladies ou de biochimie à partir des données génomiques.</p>
+  </div>
+</section>
+
+<section class="editorial-section">
+  <div class="editorial-section-heading">
+    <span class="eyebrow">03 · Les données</span>
+    <h2>Une génomique haute dimension face à des phénotypes variés.</h2>
+  </div>
+  <div class="editorial-copy">
+    <p>Le jeu de référence réunit 199 individus de peupliers noirs. La matrice génomique comprend environ 217&nbsp;000 SNPs codants, encodés par dosage allélique. Les variables cibles regroupent notamment la hauteur, la circonférence, la tolérance à la rouille, la date de débourrement, l’angle des branches et plusieurs composantes biochimiques du bois.</p>
+    <MetricGrid items={[{ value: "199", label: "individus de Populus nigra" }, { value: "≈ 217 k", label: "SNPs codants analysés" }, { value: "31 754", label: "SNPs retenus par le filtre MLMM initial" }, { value: "3", label: "familles de sélection comparées : MLM, FarmCPU et Random Forest" }]} />
+    <p>Le rapport entre le faible nombre d’individus et le très grand nombre de marqueurs impose un travail rigoureux de réduction de dimension, de validation et d’interprétation des résultats.</p>
+  </div>
+</section>
+
+<section class="editorial-section">
+  <div class="editorial-section-heading">
+    <span class="eyebrow">04 · Héritage méthodologique</span>
+    <h2>Réduire la dimension sans diluer ni éliminer le signal biologique.</h2>
+  </div>
+  <div class="editorial-copy">
+    <p>Les travaux antérieurs reposaient sur une intégration précoce des couches multi‑omiques : génomique, épigénomique et transcriptomique étaient concaténées puis traitées par régression Ridge ou Random Forest. Cette approche unifie les sources d’information, mais augmente fortement la dimension du jeu de données et surreprésente les couches les plus denses.</p>
+    <p>Un filtre MLMM, approche GWAS multi‑locus, avait été développé pour ne conserver que les marqueurs associés de manière significative aux variables étudiées. Le filtrage avait réduit le jeu génomique à 31&nbsp;754 SNPs, avec un effet inégal selon les traits : suppression de bruit dans certains cas, mais perte possible de variables réellement explicatives dans d’autres.</p>
+  </div>
+</section>
+
+<section class="editorial-section">
+  <div class="editorial-section-heading">
+    <span class="eyebrow">05 · Objectif de l’étude</span>
+    <h2>Comparer plusieurs voies pour mieux sélectionner les marqueurs.</h2>
+  </div>
+  <div class="editorial-copy">
+    <p>L’étude évalue d’abord deux approches de sélection linéaires, les modèles MLM et FarmCPU. Elle propose ensuite une voie complémentaire fondée sur les scores d’importance de variables produits par Random Forest.</p>
+    <p>L’ambition est d’identifier des sous‑ensembles de marqueurs plus informatifs pour chaque trait, afin d’améliorer la précision de la régression Ridge tout en conservant un cadre d’analyse interprétable et reproductible.</p>
+  </div>
+</section>

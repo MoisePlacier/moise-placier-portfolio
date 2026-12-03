@@ -3,6 +3,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ContentVisual from "../../components/ContentVisual.astro";
 import { projets } from "../../lib/catalogue";
 import { withBase } from "../../lib/paths";
+
+const editorialCards: Record<string, { href: string; title?: string; resume?: string }> = {
+  prj_crop_sentinel2_2025: {
+    href: "/realisations/sentinel-2/"
+  },
+  prj_populus_genomics_2026: {
+    href: "/realisations/populus-nigra/",
+    title: "Prédiction de phénotypes chez Populus nigra par différentes approches de sélection de variables génomiques",
+    resume: "Étude des stratégies de sélection de SNPs pour améliorer la prédiction de traits phénotypiques par régression Ridge."
+  }
+};
 ---
 
 <BaseLayout title="Réalisations — Moïse Placier" description="Articles documentant des réalisations en données du vivant, géomatique et bioinformatique.">
@@ -13,12 +24,12 @@ import { withBase } from "../../lib/paths";
   </section>
   <section class="shell project-grid">
     {projets.map((project, index) => (
-      <a class="project-card" href={withBase(project.id === "prj_crop_sentinel2_2025" ? "/realisations/sentinel-2/" : `/projets/${project.id}/`)}>
+      <a class="project-card" href={withBase(editorialCards[project.id]?.href ?? `/projets/${project.id}/`)}>
         <ContentVisual itemId={project.id} />
         <div class="project-card-content">
           <span class="card-index">Article 0{index + 1}</span>
-          <h2>{project.titre}</h2>
-          <p>{project.resume}</p>
+          <h2>{editorialCards[project.id]?.title ?? project.titre}</h2>
+          <p>{editorialCards[project.id]?.resume ?? project.resume}</p>
           <div class="project-meta"><span>{project.cadre}</span><b>→</b></div>
         </div>
       </a>
