@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /competences/
+
+Sitemap: https://moiseplacier.github.io/moise-placier-portfolio/sitemap.xml
