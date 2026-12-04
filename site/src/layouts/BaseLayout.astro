@@ -8,15 +8,52 @@ interface Props {
   description?: string;
   bodyClass?: string;
   headerBackHref?: string;
+  robots?: string;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
-  title = "Moïse Placier — Ingénieur agronome",
-  description = "Portfolio professionnel de Moïse Placier.",
+  title = "Moïse Placier — Ingénieur agronome, Data scientist & consultant",
+  description = "Ingénieur agronome et data scientist indépendant. Modélisation statistique, analyse de données et optimisation de procédés pour la recherche et l’industrie.",
   bodyClass = "",
-  headerBackHref = ""
+  headerBackHref = "",
+  robots = "index, follow",
+  structuredData = []
 } = Astro.props;
 const pathname = Astro.url.pathname;
+const siteUrl = "https://moiseplacier.github.io/moise-placier-portfolio";
+const siteBasePath = "/moise-placier-portfolio";
+const pathWithoutBase = pathname.startsWith(siteBasePath)
+  ? pathname.slice(siteBasePath.length) || "/"
+  : pathname;
+const canonicalPath = pathWithoutBase === "/"
+  ? "/"
+  : pathWithoutBase.endsWith("/") ? pathWithoutBase : `${pathWithoutBase}/`;
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
+const socialImage = `${siteUrl}/visuals/portrait-moise.jpg`;
+const extraStructuredData = Array.isArray(structuredData) ? structuredData : [structuredData];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "Moïse Placier",
+      url: `${siteUrl}/`,
+      inLanguage: "fr-FR"
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: "fr-FR",
+      isPartOf: { "@id": `${siteUrl}/#website` }
+    },
+    ...extraStructuredData
+  ]
+};
 ---
 
 <!doctype html>
@@ -25,7 +62,21 @@ const pathname = Astro.url.pathname;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
     <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Moïse Placier" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class={bodyClass}>
     <header class="site-header">

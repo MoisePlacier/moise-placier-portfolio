@@ -5,6 +5,28 @@ import { withBase } from "../lib/paths";
 
 const identity = catalogue.identite as Record<string, string>;
 const emailHref = `mailto:${identity.email}?subject=${encodeURIComponent(prestations.appel_action.objet_email)}`;
+const homeStructuredData = [
+  {
+    "@type": "Person",
+    "@id": "https://moiseplacier.github.io/moise-placier-portfolio/#moise-placier",
+    name: "Moïse Placier",
+    jobTitle: "Ingénieur agronome, Data scientist & consultant indépendant",
+    email: `mailto:${identity.email}`,
+    url: "https://moiseplacier.github.io/moise-placier-portfolio/",
+    description: "Ingénieur agronome spécialisé en science des données, modélisation statistique et optimisation de procédés.",
+    knowsAbout: ["science des données", "modélisation statistique", "agronomie", "biostatistiques", "optimisation de procédés"]
+  },
+  {
+    "@type": "ProfessionalService",
+    "@id": "https://moiseplacier.github.io/moise-placier-portfolio/#conseil",
+    name: "Moïse Placier — Conseil en science des données",
+    url: "https://moiseplacier.github.io/moise-placier-portfolio/prestations/",
+    email: `mailto:${identity.email}`,
+    description: "Conseil en analyse de données, modélisation statistique et optimisation de procédés pour la recherche et l’industrie.",
+    areaServed: { "@type": "Country", name: "France" },
+    founder: { "@id": "https://moiseplacier.github.io/moise-placier-portfolio/#moise-placier" }
+  }
+];
 const navigationCards = [
   {
     title: "Parcours & CV",
@@ -30,7 +52,11 @@ const navigationCards = [
 ];
 ---
 
-<BaseLayout description={identity.presentation}>
+<BaseLayout
+  title="Moïse Placier — Ingénieur agronome, Data scientist & consultant"
+  description="Ingénieur agronome et data scientist indépendant. Modélisation statistique, analyse de données et optimisation de procédés pour la recherche et l’industrie."
+  structuredData={homeStructuredData}
+>
   <section class="hero shell">
     <div class="eyebrow">{prestations.positionnement}</div>
     <div class="hero-grid">
