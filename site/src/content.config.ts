@@ -5,6 +5,7 @@ const realisations = defineCollection({
   loader: glob({ pattern: "**/*.mdx", base: "./src/content/realisations" }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     date: z.string(),
     category: z.string(),

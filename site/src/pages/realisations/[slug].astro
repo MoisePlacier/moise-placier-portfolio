@@ -12,9 +12,28 @@ export const getStaticPaths: GetStaticPaths = async () => {
 const { realisation } = Astro.props as { realisation: CollectionEntry<"realisations"> };
 const { Content } = await render(realisation);
 const isScientificDocument = ["protein-secondary-structure", "sentinel-2"].includes(realisation.id);
+const caseStudyUrl = `https://moiseplacier.github.io/moise-placier-portfolio/realisations/${realisation.id}/`;
+const articleStructuredData = {
+  "@type": "Article",
+  "@id": `${caseStudyUrl}#article`,
+  headline: realisation.data.title,
+  description: realisation.data.description,
+  image: `https://moiseplacier.github.io/moise-placier-portfolio${realisation.data.cover}`,
+  author: { "@type": "Person", "@id": "https://moiseplacier.github.io/moise-placier-portfolio/#moise-placier" },
+  mainEntityOfPage: { "@id": caseStudyUrl },
+  articleSection: realisation.data.category,
+  keywords: realisation.data.tags.join(", "),
+  inLanguage: "fr-FR"
+};
 ---
 
-<BaseLayout title={`${realisation.data.title} — Moïse Placier`} description={realisation.data.description}>
+<BaseLayout
+  title={realisation.data.seoTitle ?? `${realisation.data.title} — Moïse Placier`}
+  description={realisation.data.description}
+  image={realisation.data.cover}
+  imageAlt={realisation.data.coverAlt}
+  structuredData={articleStructuredData}
+>
   {isScientificDocument ? (
     <article class="shell editorial-article scientific-document">
       <a class="back-link" href={withBase("/realisations/")}>← Toutes les réalisations</a>

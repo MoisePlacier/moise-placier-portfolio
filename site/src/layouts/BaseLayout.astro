@@ -10,6 +10,8 @@ interface Props {
   headerBackHref?: string;
   robots?: string;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
@@ -18,7 +20,9 @@ const {
   bodyClass = "",
   headerBackHref = "",
   robots = "index, follow",
-  structuredData = []
+  structuredData = [],
+  image = "",
+  imageAlt = "Portrait de Moïse Placier"
 } = Astro.props;
 const pathname = Astro.url.pathname;
 const siteUrl = "https://moiseplacier.github.io/moise-placier-portfolio";
@@ -30,7 +34,9 @@ const canonicalPath = pathWithoutBase === "/"
   ? "/"
   : pathWithoutBase.endsWith("/") ? pathWithoutBase : `${pathWithoutBase}/`;
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
-const socialImage = `${siteUrl}/visuals/portrait-moise.jpg`;
+const socialImage = image
+  ? image.startsWith("http") ? image : `${siteUrl}${image}`
+  : `${siteUrl}/visuals/portrait-moise.jpg`;
 const extraStructuredData = Array.isArray(structuredData) ? structuredData : [structuredData];
 const jsonLd = {
   "@context": "https://schema.org",
@@ -72,10 +78,12 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class={bodyClass}>

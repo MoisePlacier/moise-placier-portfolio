@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { getCollection } from "astro:content";
 import { experiences, projets } from "../lib/catalogue";
 
 const siteUrl = "https://moiseplacier.github.io/moise-placier-portfolio";
@@ -13,11 +14,14 @@ const staticPaths = [
 
 const xmlEscape = (value: string) => value.replace(/&/g, "&amp;");
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const caseStudies = await getCollection("realisations");
   const paths = [
     ...staticPaths,
     ...experiences.map((experience) => `/experiences/${experience.id}/`),
-    ...projets.map((projet) => `/projets/${projet.id}/`)
+    ...projets.map((projet) => `/projets/${projet.id}/`),
+    "/realisations/",
+    ...caseStudies.map((caseStudy) => `/realisations/${caseStudy.id}/`)
   ];
 
   const urls = paths
